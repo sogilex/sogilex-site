@@ -38,8 +38,8 @@ This repo is public: no keys, user IDs or private details here.
 - Pricing DECIDED 12-20 (owner): "Do it yourself $19 / Done for you $249 + $49 (menu included) / Marketing +$99".
   Home + Plans rewritten on the branch. Free sample = partial preview only (owner 12-20): top of the menu or top of the website,
   never the full deliverable; home + Plans wording updated. Basics $9 KEPT (owner 12-20). Still open: yearly refund rule,
-  fair-use on changes. Offer sheet and Business plan v2 artifacts updated to the new prices 12-20 (the plan's
-  12-month forecast chart still uses the November $57.80 average; rebuild it).
+  fair-use on changes. Offer sheet and Business plan v2 artifacts updated to the new prices 12-20, including the
+  12-month forecast (done for you avg $68.80 assuming 1 in 5 add marketing; base ~$1,900/month by month 12).
 
 ## End of session 2026-12-19 (read this first)
 
