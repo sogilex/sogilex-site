@@ -24,7 +24,7 @@ This repo is public: no keys, user IDs or private details here.
   someone cancels (cancel_at set), email 2 seven days before the end; download step before account deletion. Sent while
   the account exists, never after deletion. Domain steps only for own-address users. Added: email on the day the
   plan ends, and deletion warnings 30/7 days before. Owner decided: inactive accounts deleted 90 days after a paid
-  plan ends (sign-in restarts it); privacy policy must say so first; free never-paid accounts still open.
+  plan ends (sign-in restarts it); privacy policy must say so first; free never-paid accounts are NOT deleted.
 - Found 12-20: `domains` function has no domain ownership check (Cloudflare HTTP validation only), so a record left
   pointing at domains.sogilex.net after cancelling can be claimed by another account. Fix (TXT code) before selling
   the own-address add-on.
