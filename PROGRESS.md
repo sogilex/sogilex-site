@@ -19,6 +19,17 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Update 2026-12-20: cancellation emails drafted (NOT built); open decisions
+- Draft text + triggers + build steps: `sogilex-build/docs/CANCELLATION-EMAILS.md` (branch, not main). Email 1 when
+  someone cancels (cancel_at set), email 2 seven days before the end; download step before account deletion. Sent while
+  the account exists, never after deletion. Domain steps only for own-address users.
+- Found 12-20: `domains` function has no domain ownership check (Cloudflare HTTP validation only), so a record left
+  pointing at domains.sogilex.net after cancelling can be claimed by another account. Fix (TXT code) before selling
+  the own-address add-on.
+- Build nav 12-20 (LIVE): Tools is a drop-down at every width and Tools/Account open on hover with a mouse.
+- Pricing discussed 12-20, not decided: simpler "Do it yourself $19 / Done for you $249 + $49 / Marketing +$99";
+  free-sample scope and yearly refund rule still open. Owner paused pricing.
+
 ## End of session 2026-12-19 (read this first)
 
 **Next step: Cloudflare move step 4** (owner, 15-20 uninterrupted minutes; plan in
