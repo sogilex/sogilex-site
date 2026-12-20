@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "include": [
+    "/PROGRESS.md",
+    "/README.md",
+    "/design/README.md",
+    "/design/cloudflare-move-plan-2026-12-11.md",
+    "/design/logos/README.md",
+    "/design/phone-checklist-2026-12-02.md",
+    "/design/remediation-ledger-2026-12-01.md",
+    "/design/team-profile/README.md",
+    "/scripts/*",
+    "/supabase/*",
+    "/functions/*",
+    "/_config.yml",
+    "/_headers",
+    "/_routes.json"
+  ],
+  "exclude": []
+}
