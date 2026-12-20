@@ -5,14 +5,9 @@
 window.SOGILEX_SERVICES = [
   {
     id: 'build', label: 'Build', tag: 'Beta', title: 'Websites',
-    blurb: 'Describe your business in a few sentences. Get a one-page site you can change by asking or by clicking the words, publish, and keep.',
+    blurb: 'Describe your business in a few sentences. Get a one-page site you can change by asking or by clicking the words, publish, and keep. Add a Shop page for your products or services, with photos, prices and Buy buttons.',
     make: { href: 'https://build.sogilex.com/', text: 'Start creating' },
     about: { href: '/examples/', text: 'See examples' },
-  },
-  {
-    id: 'shop', label: 'Shop', tag: 'Beta', title: 'Shop page',
-    blurb: 'Show what you sell, products or services, with photos, prices and options. Your website gets a Shop button and a few of your items by itself. Buttons go to your store, booking page, email or phone.',
-    make: { href: 'https://build.sogilex.com/shop/', text: 'Set up a shop' },
   },
   {
     id: 'menus', label: 'Menus', tag: 'Beta', title: 'Restaurant menus',
