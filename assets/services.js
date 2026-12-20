@@ -1,6 +1,6 @@
 // Sogilex services: THE ONE LIST. Everything Sogilex offers is described here once, and the site builds from it:
 //   - the "Services" tab in the top menu of every page (a link to /services/ plus a drop-down list),
-//   - the cards on the homepage (<div data-services>) and on /services/ (<div data-services="full">).
+//   - cards in any page's <div data-services> (none right now: the homepage and /services/ are written by hand).
 // To add a service, add one entry below. Nothing else needs changing.
 window.SOGILEX_SERVICES = [
   {
@@ -9,6 +9,11 @@ window.SOGILEX_SERVICES = [
     make: { href: 'https://build.sogilex.com/', text: 'Start creating' },
     about: { href: '/examples/', text: 'See examples' },
   },
+];
+
+// Paused 2026-12: Sogilex sells websites only. These tools still work in Build, but aren't offered on the site.
+// To offer one again, move its entry back into SOGILEX_SERVICES above.
+window.SOGILEX_PAUSED_SERVICES = [
   {
     id: 'menus', label: 'Menus', tag: 'Beta', title: 'Restaurant menus',
     blurb: 'Type your dishes and prices once, or read them from a photo. Print it, put it online behind a QR code, and change prices any time.',
@@ -51,7 +56,8 @@ window.SOGILEX_DONE_FOR_YOU = { href: '/#done-for-you', text: 'Rather we do it f
   };
 
   // Top menu: the "Services" item gets a drop-down list (the link itself still goes to /services/).
-  document.querySelectorAll('.nav .nav-services').forEach((li) => {
+  // (Only with two or more services: a drop-down holding one item is just noise.)
+  if (list.length > 1) document.querySelectorAll('.nav .nav-services').forEach((li) => {
     const link = li.querySelector('a');
     const id = 'svc-menu-' + Math.random().toString(36).slice(2, 7);
     const panel = el('div', { class: 'svc-menu', id, role: 'list' },

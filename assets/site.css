@@ -338,6 +338,10 @@ img, svg { display: block; }
 .show-menu { width: 38%; left: 0; top: 16%; transform: rotate(-6deg); z-index: 2; }
 .show-flyer { width: 32%; left: 37%; top: 34%; transform: rotate(3deg); z-index: 3; }
 .show-post { width: 32%; right: 0; top: 50%; transform: rotate(-3deg); z-index: 4; }
+/* Websites-only showcase: the desktop site with two phone screenshots in front. */
+.show-phone-a { width: 27%; left: 0; top: 14%; transform: rotate(-5deg); z-index: 2; }
+.show-phone-b { width: 25%; right: 4%; top: 32%; transform: rotate(4deg); z-index: 3; }
+.show-phone-a:hover, .show-phone-a:focus-visible, .show-phone-b:hover, .show-phone-b:focus-visible { transform: rotate(0deg) translateY(-6px) scale(1.03); }
 .show:hover, .show:focus-visible { z-index: 5; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 2px var(--amber); }
 .show-site:hover, .show-site:focus-visible { transform: rotate(0deg) translateY(-6px); }
 .show-menu:hover, .show-menu:focus-visible { transform: rotate(-2deg) translateY(-6px) scale(1.03); }

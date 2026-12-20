@@ -18,7 +18,7 @@ const cards = (full, pad) => list.map((s) => [
 for (const [file, full] of [['index.html', false], ['services/index.html', true]]) {
   const p = path.join(root, file); let s = fs.readFileSync(p, 'utf8');
   const re = /(<div class="cards" data-services(?:="full")?>)[\s\S]*?(\n\s*<\/div>)/;
-  if (!re.test(s)) throw new Error('cards block not found in ' + file);
+  if (!re.test(s)) { console.log('no cards block in', file, '(skipped)'); continue; }
   const pad = s.match(re)[2].replace(/\n/, '').replace('</div>', '') + '  ';
   s = s.replace(re, (m, open, close) => `${open}\n${pad}<!-- Written by scripts/render-services.js from assets/services.js. Edit the list there, then run the script. -->\n${cards(full, pad)}${close}`);
   fs.writeFileSync(p, s); console.log('wrote', list.length, 'cards into', file);
