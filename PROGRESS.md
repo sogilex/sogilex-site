@@ -30,7 +30,8 @@ This repo is public: no keys, user IDs or private details here.
   the own-address add-on.
 - Internal files 12-20 (LIVE): notes (*.md), design docs, docs/, supabase/, scripts/, worker/ were publicly served on
   both sites. Now hidden by `_config.yml` (Jekyll exclude) in both repos; checked 404 for them and 200 for pages and
-  assets. **Cloudflare move: Jekyll doesn't run there, so redo this (build step that deletes them, or a Function).**
+  assets. Cloudflare Pages: `functions/_middleware.js` (404) + `_routes.json` (only those paths) in both repos, LIVE on
+  *.pages.dev and checked (internal 404, pages/assets 200, headers kept). Keep `_config.yml` and `_routes.json` lists in step.
   Repo visibility (public/private) not checked: GitHub page blocked from this session; owner to check.
 - Shop 12-20 (LIVE): Shop panel in Build's Publish section, Shop off the Tools menu and off sogilex.com's service list.
 - Build nav 12-20 (LIVE): Tools is a drop-down at every width and Tools/Account open on hover with a mouse.
@@ -39,7 +40,7 @@ This repo is public: no keys, user IDs or private details here.
 
 ## End of session 2026-12-19 (read this first)
 
-**Next step: Cloudflare move step 4** (owner, 15-20 uninterrupted minutes; plan in
+**Next step: Cloudflare move step 4** (status checked 12-20: sogilex.com not yet a Cloudflare zone; sites still on GitHub Pages) (owner, 15-20 uninterrupted minutes; plan in
 `design/cloudflare-move-plan-2026-12-11.md`): Cloudflare -> Add a domain -> sogilex.com -> Free. STOP at the imported
 DNS list: owner sends screenshots of Cloudflare's list AND Porkbun's full DNS list; compare line by line (above all the
 Resend records under mail.sogilex.com, or sign-in emails stop). GitHub Pages records stay "DNS only" (grey cloud) until
