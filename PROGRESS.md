@@ -19,6 +19,16 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Update 2026-12-20 (late): sogilex.com sells websites only (LIVE)
+- Owner + Blake decided: too many things to sell; everything goes under websites, add services only when customers ask.
+  Usage at the time: 12 accounts; websites 7 users / 136 builds / 3 published; flyers, posts, invoices 1 user each; menus 0.
+- Home, /services/, /plans/ and /examples/ now sell websites only (menu = part of a restaurant's website). Prices = the
+  decided ones ($19 / $249 + $49 menu included / +$99 marketing). Basics $9 kept by the owner, shown as a small line
+  under Do it yourself. Menus, Flyers, Posts, Invoices still work in Build; their entries sit in
+  SOGILEX_PAUSED_SERVICES in assets/services.js (move one back to offer it again). Services drop-down is skipped while
+  only one service is listed. /menus/, /flyers/, /posts/, /invoices/ pages still online and in sitemap.xml (not linked).
+- Suggested rule (not agreed): a service gets a page only after 3 paying customers ask for it.
+
 ## Update 2026-12-20: cancellation emails drafted (NOT built); open decisions
 - Draft text + triggers + build steps: `sogilex-build/docs/CANCELLATION-EMAILS.md` (branch, not main). Email 1 when
   someone cancels (cancel_at set), email 2 seven days before the end; download step before account deletion. Sent while
