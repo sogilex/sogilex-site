@@ -28,6 +28,11 @@ This repo is public: no keys, user IDs or private details here.
 - Found 12-20: `domains` function has no domain ownership check (Cloudflare HTTP validation only), so a record left
   pointing at domains.sogilex.net after cancelling can be claimed by another account. Fix (TXT code) before selling
   the own-address add-on.
+- Internal files 12-20 (LIVE): notes (*.md), design docs, docs/, supabase/, scripts/, worker/ were publicly served on
+  both sites. Now hidden by `_config.yml` (Jekyll exclude) in both repos; checked 404 for them and 200 for pages and
+  assets. **Cloudflare move: Jekyll doesn't run there, so redo this (build step that deletes them, or a Function).**
+  Repo visibility (public/private) not checked: GitHub page blocked from this session; owner to check.
+- Shop 12-20 (LIVE): Shop panel in Build's Publish section, Shop off the Tools menu and off sogilex.com's service list.
 - Build nav 12-20 (LIVE): Tools is a drop-down at every width and Tools/Account open on hover with a mouse.
 - Pricing discussed 12-20, not decided: simpler "Do it yourself $19 / Done for you $249 + $49 / Marketing +$99";
   free-sample scope and yearly refund rule still open. Owner paused pricing.
