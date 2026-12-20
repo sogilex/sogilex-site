@@ -35,8 +35,9 @@ This repo is public: no keys, user IDs or private details here.
   Repo visibility (public/private) not checked: GitHub page blocked from this session; owner to check.
 - Shop 12-20 (LIVE): Shop panel in Build's Publish section, Shop off the Tools menu and off sogilex.com's service list.
 - Build nav 12-20 (LIVE): Tools is a drop-down at every width and Tools/Account open on hover with a mouse.
-- Pricing discussed 12-20, not decided: simpler "Do it yourself $19 / Done for you $249 + $49 / Marketing +$99";
-  free-sample scope and yearly refund rule still open. Owner paused pricing.
+- Pricing DECIDED 12-20 (owner): "Do it yourself $19 / Done for you $249 + $49 (menu included) / Marketing +$99".
+  Home + Plans rewritten on the branch. Still open: Basics $9 (kept for now), free-sample scope, yearly refund rule,
+  fair-use on changes. Old prices still in the Offer sheet and Business plan v2 artifacts.
 
 ## End of session 2026-12-19 (read this first)
 
