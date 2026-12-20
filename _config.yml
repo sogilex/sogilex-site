@@ -1,0 +1,16 @@
+# GitHub Pages (Jekyll) reads this file. It keeps notes and back-office files out of the public website: they stay in
+# the repo, but sogilex.com/<file> returns "not found". When the site moves to Cloudflare Pages this file is ignored,
+# so the same list has to be removed from what Cloudflare serves (see PROGRESS.md, Cloudflare move).
+exclude:
+  - "*.md"
+  - "**/*.md"
+  - PROGRESS.md
+  - README.md
+  - design/README.md
+  - design/phone-checklist-2026-12-02.md
+  - design/remediation-ledger-2026-12-01.md
+  - design/cloudflare-move-plan-2026-12-11.md
+  - design/logos/README.md
+  - design/team-profile/README.md
+  - scripts
+  - supabase
