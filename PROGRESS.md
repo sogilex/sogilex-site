@@ -37,7 +37,7 @@ This repo is public: no keys, user IDs or private details here.
 - Build nav 12-20 (LIVE): Tools is a drop-down at every width and Tools/Account open on hover with a mouse.
 - Pricing DECIDED 12-20 (owner): "Do it yourself $19 / Done for you $249 + $49 (menu included) / Marketing +$99".
   Home + Plans rewritten on the branch. Free sample = partial preview only (owner 12-20): top of the menu or top of the website,
-  never the full deliverable; home + Plans wording updated. Still open: Basics $9 (kept for now), yearly refund rule,
+  never the full deliverable; home + Plans wording updated. Basics $9 KEPT (owner 12-20). Still open: yearly refund rule,
   fair-use on changes. Old prices still in the Offer sheet and Business plan v2 artifacts.
 
 ## End of session 2026-12-19 (read this first)
