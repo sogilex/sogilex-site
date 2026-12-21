@@ -19,10 +19,10 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
-## Update 2026-12-21: moving to a new Claude account (owner chose to do this FIRST, before Cloudflare step 4)
+## Update 2026-12-21: moving to a new Claude account (postponed: owner went back to Cloudflare step 4 first, 12-21)
 - Status check 12-21 (late): Cloudflare move steps 1-3 done; step 4 NOT started (sogilex.com, www, build all still
   `server: GitHub.com`; key sees only the sogilex.net zone, so a half-added sogilex.com zone would be invisible to it).
-  pages.dev copies still byte-identical to live. Owner decided: finish the account move first, then step 4. Don't run
+  pages.dev copies still byte-identical to live. Owner first chose the account move first, then changed to step 4 first. Don't run
   the two at the same time (the account move swaps the Cloudflare key).
 - Gaps found in the Cloudflare plan, added to it as step 4/5 checks: DNSSEC at Porkbun (turn off before changing
   nameservers, or the domain stops resolving), www -> apex redirect (Pages doesn't do it; GitHub did), CAA records.
