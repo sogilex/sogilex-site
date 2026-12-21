@@ -1,6 +1,6 @@
 # Sogilex: where things stand
 
-Last updated 2026-12-19 (end of session). **A new session should read this file first.**
+Last updated 2026-12-21. **A new session should read this file first.**
 This repo is public: no keys, user IDs or private details here.
 
 ## How to start the next session
@@ -19,6 +19,23 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Update 2026-12-21: domain ownership check (LIVE); website downloads (LIVE)
+- **Own addresses now need a TXT proof (FIXED, LIVE).** Before, a CNAME left pointing at domains.sogilex.net (after
+  someone disconnected or cancelled) let any eligible account connect that address. Now `connect` first asks for TXT
+  `_sogilex.<address>` = `sogilex-verify=<code>` and checks it over DNS-over-HTTPS (Cloudflare and Google). The code is
+  an HMAC of account + address (`supabase/functions/domains/verify.ts`), so nothing is stored or reserved until it's
+  proven. Proof beats an older claim (a lapsed account can't lock out the domain's new owner). An unproven try doesn't
+  touch Cloudflare or the current address. Build's panel shows the TXT record and "Check and connect", then the CNAME.
+  sogilex-build `main` 287b039; `domains` function v4 on Supabase (verify_jwt off, as before). Tested: 8 function
+  tests (faked Supabase/Cloudflare/DNS), real DNS parsing, panel in a browser; live smoke test (204/401). **Not yet
+  run with a real domain:** first real connect = first live test. Optional secret DOMAIN_VERIFY_SECRET (else the
+  service key signs the codes; rotating it changes codes for connects still in progress). TXT is checked at connect only.
+- **Website downloads (LIVE, sogilex-build 6b1626c):** photos and logo were already embedded in downloaded files. Now
+  Download/Copy code fetch a fresh photo list first and refuse to save if any photo couldn't be added (before: silent
+  blank image). Files with a form get a small script: a form with no real action tells the visitor it isn't connected
+  instead of losing the message; the owner sees a note that the form only sends on the published site.
+- Environment: cloudflare-dns.com and dns.google added to the Sogilex environment's allowed hosts (for the DNS test).
+
 ## Update 2026-12-20 (late): sogilex.com sells websites only (LIVE)
 - Owner + Blake decided: too many things to sell; everything goes under websites, add services only when customers ask.
   Usage at the time: 12 accounts; websites 7 users / 136 builds / 3 published; flyers, posts, invoices 1 user each; menus 0.
@@ -35,9 +52,7 @@ This repo is public: no keys, user IDs or private details here.
   the account exists, never after deletion. Domain steps only for own-address users. Added: email on the day the
   plan ends, and deletion warnings 30/7 days before. Owner decided: inactive accounts deleted 90 days after a paid
   plan ends (sign-in restarts it); privacy policy must say so first; free never-paid accounts are NOT deleted.
-- Found 12-20: `domains` function has no domain ownership check (Cloudflare HTTP validation only), so a record left
-  pointing at domains.sogilex.net after cancelling can be claimed by another account. Fix (TXT code) before selling
-  the own-address add-on.
+- ~~Found 12-20: `domains` function has no domain ownership check~~ **FIXED and LIVE 12-21** (see the 12-21 update).
 - Internal files 12-20 (LIVE): notes (*.md), design docs, docs/, supabase/, scripts/, worker/ were publicly served on
   both sites. Now hidden by `_config.yml` (Jekyll exclude) in both repos; checked 404 for them and 200 for pages and
   assets. Cloudflare Pages: `functions/_middleware.js` (404) + `_routes.json` (only those paths) in both repos, LIVE on
