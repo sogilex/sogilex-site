@@ -34,7 +34,8 @@ This repo is public: no keys, user IDs or private details here.
   Download/Copy code fetch a fresh photo list first and refuse to save if any photo couldn't be added (before: silent
   blank image). Files with a form get a small script: a form with no real action tells the visitor it isn't connected
   instead of losing the message; the owner sees a note that the form only sends on the published site.
-- Environment: cloudflare-dns.com and dns.google added to the Sogilex environment's allowed hosts (for the DNS test).
+- Environment: cloudflare-dns.com and dns.google were added to the Sogilex environment's allowed hosts for the DNS test,
+  then removed again 12-21 (allowed hosts back to the earlier list). The live function doesn't need them (Supabase's network).
 
 ## Update 2026-12-20 (late): sogilex.com sells websites only (LIVE)
 - Owner + Blake decided: too many things to sell; everything goes under websites, add services only when customers ask.
