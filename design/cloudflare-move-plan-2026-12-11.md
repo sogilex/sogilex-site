@@ -47,6 +47,16 @@ Each step can be undone on its own. Nothing customer-facing changes until step 5
 Total owner time is about 30 minutes, spread over 2–3 sittings. Nameserver changes usually take effect within an hour
 and can take up to a day; step 4's design keeps that wait invisible.
 
+## Checks added 2026-12-21 (before step 4)
+
+- **DNSSEC:** check Porkbun's DNSSEC section. If it's on, turn it off and wait a day BEFORE changing nameservers,
+  or sogilex.com (sites and email) stops resolving. Turn it on again in Cloudflare after the zone is Active.
+- **CAA records:** if Porkbun's list has any, make sure they allow Cloudflare's certificate authorities, or step 5's
+  certificates fail.
+- **www:** GitHub Pages redirects www to sogilex.com; Cloudflare Pages serves both. In step 5 add a redirect
+  (www.sogilex.com/* -> https://sogilex.com/$1, 301) so www isn't a duplicate site.
+- **Compare by API, not by eye:** once the zone exists, give the session's Cloudflare key DNS Read on sogilex.com.
+
 ## Risks
 
 - **Sign-in emails** (Resend records missed): step 4's line-by-line comparison and step 6's test email.
