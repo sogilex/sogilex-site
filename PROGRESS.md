@@ -19,6 +19,13 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Update 2026-12-21: moving to a new Claude account (planned, not started)
+- The owner wants the Sogilex work in a separate Claude account. Claude can't transfer accounts, so
+  `MOVE-CLAUDE-ACCOUNT.md` lists the steps: re-create the environment, make a new Cloudflare token, add the Stripe test
+  key again, reconnect connectors, add the new login to the Console org (keep the existing AI key). Keep the old account
+  until the new one passes a test run.
+- Google Calendar connector: connected on the current account 12-21.
+
 ## Update 2026-12-21: domain ownership check (LIVE); website downloads (LIVE)
 - **Own addresses now need a TXT proof (FIXED, LIVE).** Before, a CNAME left pointing at domains.sogilex.net (after
   someone disconnected or cancelled) let any eligible account connect that address. Now `connect` first asks for TXT
