@@ -83,6 +83,8 @@ This repo is public: no keys, user IDs or private details here.
   paused. Build d0c7486 (LIVE): Publish section now has Shop, Menu, Booking, Payment, Quotes & invoices, Posts & flyers
   panels (counts + buttons to the tool pages). Account page keeps all sections. sogilex.com still sells "websites";
   the tool pages there stay noindexed and out of the menu. Basics $9 makes sense again (its tools are reachable).
+  sogilex.com 12-21: /services/ cards = site, contact, Shop, Menu, Quotes & invoices, Posts & flyers ("Everything runs
+  from your website"); DIY plan and homepage Build steps mention invoices, posts and flyers.
 
 ## Update 2026-12-20: cancellation emails drafted (NOT built); open decisions
 - Draft text + triggers + build steps: `sogilex-build/docs/CANCELLATION-EMAILS.md` (branch, not main). Email 1 when

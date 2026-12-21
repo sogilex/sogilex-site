@@ -11,8 +11,8 @@ window.SOGILEX_SERVICES = [
   },
 ];
 
-// Paused 2026-12: Sogilex sells websites only. These tools still work in Build, but aren't offered on the site.
-// To offer one again, move its entry back into SOGILEX_SERVICES above.
+// Since 2026-12 these are parts of the website, not services of their own: they're panels in Build's Publish section and
+// cards on /services/. Kept here in case one is ever offered on its own again (move it back into SOGILEX_SERVICES).
 window.SOGILEX_PAUSED_SERVICES = [
   {
     id: 'menus', label: 'Menus', tag: 'Beta', title: 'Restaurant menus',
