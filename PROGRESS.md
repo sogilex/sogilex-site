@@ -46,6 +46,10 @@ This repo is public: no keys, user IDs or private details here.
   SOGILEX_PAUSED_SERVICES in assets/services.js (move one back to offer it again). Services drop-down is skipped while
   only one service is listed. /menus/, /flyers/, /posts/, /invoices/ pages still online, not linked from the main pages; out of sitemap.xml and marked noindex since 12-21 (to offer one again: remove its noindex line and add it back to the sitemap).
 - Suggested rule (not agreed): a service gets a page only after 3 paying customers ask for it.
+- Build 12-21 (LIVE, build f239245): Tools drop-down replaced by a plain "Your website" link on every Build page.
+  Menu panel in Publish (next to Shop): dish count, live link to name.sogilex.net/menu, Add/Edit your menu. Flyers,
+  Posts, Invoices: no link anywhere in Build's menu bar, still work at their addresses. NOT tested signed in (panel
+  mirrors loadShop; on any error it stays hidden). Open conflict: Basics $9 still sold but its tools have no links.
 
 ## Update 2026-12-20: cancellation emails drafted (NOT built); open decisions
 - Draft text + triggers + build steps: `sogilex-build/docs/CANCELLATION-EMAILS.md` (branch, not main). Email 1 when
