@@ -5,10 +5,13 @@ const path = require('path');
 const fs = require('fs');
 const fdir = path.resolve(__dirname, '../../assets/fonts');
 const font = (f) => `data:font/woff2;base64,${fs.readFileSync(path.join(fdir, f)).toString('base64')}`;
-const people = [
-  { file: 'keagan', name: 'Keagan', title: 'Founder & CEO' },
-  { file: 'blake', name: 'Blake', title: 'Co-founder & President' },
+// Real contact details live in private/people.json (gitignored: this repo is public). Same shape as below.
+const priv = path.join(__dirname, 'private', 'people.json');
+const people = fs.existsSync(priv) ? JSON.parse(fs.readFileSync(priv, 'utf8')) : [
+  { file: 'keagan', name: 'Keagan', title: 'Founder & CEO', lines: ['hello@sogilex.com'] },
+  { file: 'blake', name: 'Blake', title: 'Co-founder & President', lines: ['hello@sogilex.com'] },
 ];
+const out = fs.existsSync(priv) ? path.join(__dirname, 'private') : __dirname;
 let mk = 0;
 const mark = (w) => { const id = 's' + (mk++); return `<svg width="${w}" height="${w * 102 / 124}" style="display:block;overflow:visible" viewBox="0 0 124 102"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D91E8C"/><stop offset=".55" stop-color="#F2496B"/><stop offset="1" stop-color="#FF9A4D"/></linearGradient></defs><rect x="0" y="50" width="64" height="52" rx="11" fill="url(#${id})"/><rect x="60" y="0" width="64" height="52" rx="11" fill="url(#${id})"/></svg>`; };
 const css = `
@@ -35,7 +38,7 @@ const css = `
 const front = `<div class="p front">${mark(52)}<span class="w">SOGILEX</span></div>`;
 const back = (p) => `<div class="p back"><div class="bar"></div><div class="m">${mark(26)}</div><div class="in">
 <div class="n">${p.name}</div><div class="t">${p.title}</div>
-<div class="c"><b>sogilex.com</b><br>hello@sogilex.com</div></div></div>`;
+<div class="c"><b>sogilex.com</b><br>${p.lines.join('<br>')}</div></div></div>`;
 (async () => {
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 360, height: 216 }, deviceScaleFactor: 4 });
@@ -43,11 +46,11 @@ const back = (p) => `<div class="p back"><div class="bar"></div><div class="m">$
     for (const guides of [false, true]) {
       await pg.setContent(`<html class="${guides ? 'guides' : ''}"><style>${css}</style><body>${front}${back(p)}</body></html>`);
       await pg.evaluate(() => document.fonts.ready);
-      if (!guides) await pg.pdf({ path: path.join(__dirname, `sogilex-card-${p.file}.pdf`), width: '3.75in', height: '2.25in', printBackground: true });
+      if (!guides) await pg.pdf({ path: path.join(out, `sogilex-card-${p.file}.pdf`), width: '3.75in', height: '2.25in', printBackground: true });
       else {
         const els = await pg.$$('.p');
-        await els[0].screenshot({ path: path.join(__dirname, `preview-front.png`) });
-        await els[1].screenshot({ path: path.join(__dirname, `preview-back-${p.file}.png`) });
+        await els[0].screenshot({ path: path.join(out, `preview-front.png`) });
+        await els[1].screenshot({ path: path.join(out, `preview-back-${p.file}.png`) });
       }
     }
   }
