@@ -78,7 +78,11 @@ This repo is public: no keys, user IDs or private details here.
 - Build 12-21 (LIVE, build f239245): Tools drop-down replaced by a plain "Your website" link on every Build page.
   Menu panel in Publish (next to Shop): dish count, live link to name.sogilex.net/menu, Add/Edit your menu. Flyers,
   Posts, Invoices: no link anywhere in Build's menu bar, still work at their addresses. NOT tested signed in (panel
-  mirrors loadShop; on any error it stays hidden). Open conflict: Basics $9 still sold but its tools have no links.
+  mirrors loadShop; on any error it stays hidden). Owner checked 12-21: Menu panel shows.
+- CORRECTION 12-21 (owner): "condense under website build" means every tool lives INSIDE the website builder, not
+  paused. Build d0c7486 (LIVE): Publish section now has Shop, Menu, Booking, Payment, Quotes & invoices, Posts & flyers
+  panels (counts + buttons to the tool pages). Account page keeps all sections. sogilex.com still sells "websites";
+  the tool pages there stay noindexed and out of the menu. Basics $9 makes sense again (its tools are reachable).
 
 ## Update 2026-12-20: cancellation emails drafted (NOT built); open decisions
 - Draft text + triggers + build steps: `sogilex-build/docs/CANCELLATION-EMAILS.md` (branch, not main). Email 1 when
