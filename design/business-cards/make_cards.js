@@ -42,11 +42,17 @@ const back = (p) => `<div class="p back"><div class="bar"></div><div class="m">$
 (async () => {
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 360, height: 216 }, deviceScaleFactor: 4 });
+  const shots = {};
   for (const p of people) {
     for (const guides of [false, true]) {
       await pg.setContent(`<html class="${guides ? 'guides' : ''}"><style>${css}</style><body>${front}${back(p)}</body></html>`);
       await pg.evaluate(() => document.fonts.ready);
-      if (!guides) await pg.pdf({ path: path.join(out, `sogilex-card-${p.file}.pdf`), width: '3.75in', height: '2.25in', printBackground: true });
+      if (!guides) {
+        await pg.pdf({ path: path.join(out, `sogilex-card-${p.file}.pdf`), width: '3.75in', height: '2.25in', printBackground: true });
+        const els = await pg.$$('.p');
+        shots.front = await els[0].screenshot({ type: 'png' });
+        shots[p.file] = await els[1].screenshot({ type: 'png' });
+      }
       else {
         const els = await pg.$$('.p');
         await els[0].screenshot({ path: path.join(out, `preview-front.png`) });
@@ -54,5 +60,12 @@ const back = (p) => `<div class="p back"><div class="bar"></div><div class="m">$
       }
     }
   }
+  // One image to show people: the front and every back, trimmed (no bleed, no guides), with soft shadows.
+  const img = (buf) => `<div class="k"><img src="data:image/png;base64,${buf.toString('base64')}"></div>`;
+  const sp = await b.newPage({ viewport: { width: 1200, height: 100 }, deviceScaleFactor: 2 });
+  await sp.setContent(`<style>body{margin:0;background:#EDE6EA;padding:56px;display:flex;flex-wrap:wrap;gap:48px;justify-content:center;width:1200px;box-sizing:border-box}
+.k{width:504px;height:288px;overflow:hidden;border-radius:10px;box-shadow:0 18px 40px rgba(18,10,24,.22),0 2px 6px rgba(18,10,24,.12)}
+.k img{width:540px;margin:-18px}</style>${img(shots.front)}${people.map((p) => img(shots[p.file])).join('')}`);
+  await sp.screenshot({ path: path.join(out, 'showcase.png'), fullPage: true });
   await b.close();
 })();

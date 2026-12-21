@@ -7,6 +7,7 @@ page 2 = back (name, title, contact). Fonts are embedded.
 |---|---|
 | sogilex-card-keagan.pdf | Keagan, Founder & CEO |
 | sogilex-card-blake.pdf | Blake, Co-founder & President |
+| showcase.png | All cards on one image, trimmed, for showing people |
 | preview-*.png | Previews with guides: dashed = trim line, dotted = safe zone (keep text inside) |
 
 Real names, phones and emails go in `private/people.json` (gitignored, since this repo is public; output then lands in
