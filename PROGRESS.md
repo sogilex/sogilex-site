@@ -26,7 +26,7 @@ This repo is public: no keys, user IDs or private details here.
   decided ones ($19 / $249 + $49 menu included / +$99 marketing). Basics $9 kept by the owner, shown as a small line
   under Do it yourself. Menus, Flyers, Posts, Invoices still work in Build; their entries sit in
   SOGILEX_PAUSED_SERVICES in assets/services.js (move one back to offer it again). Services drop-down is skipped while
-  only one service is listed. /menus/, /flyers/, /posts/, /invoices/ pages still online and in sitemap.xml (not linked).
+  only one service is listed. /menus/, /flyers/, /posts/, /invoices/ pages still online, not linked from the main pages; out of sitemap.xml since 12-21 (no noindex).
 - Suggested rule (not agreed): a service gets a page only after 3 paying customers ask for it.
 
 ## Update 2026-12-20: cancellation emails drafted (NOT built); open decisions
