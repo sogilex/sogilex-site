@@ -19,6 +19,20 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Cloudflare move step 4 IN PROGRESS (12-21, stopped mid-way; read this first)
+- Porkbun checked: DNSSEC OFF (0 registry records), no CAA records. URL forwarding "Configured" = Porkbun's default
+  placeholder sogilex.com -> sogilex-com.l.ink (302, wildcard), inactive (GitHub A records override it), no DNS records
+  tied to it: don't copy it, don't delete it at Porkbun. Porkbun has 17 records.
+- **sogilex.com ADDED to Cloudflare (Free plan), zone pending.** Nameservers at Porkbun NOT changed: nothing live changed.
+  Quick scan imported only 12 of 17. Owner then: set the 4 apex A + www CNAME to DNS only (they were Proxied), added
+  CNAMEs build, atlas -> edlerk98.github.io and rsend.mail, send.mail -> rsend/send.forge.rmta.net (all DNS only).
+  Cloudflare now has 16 records.
+- **Next (where we stopped):** add TXT `resend._domainkey.mail` by COPY-PASTE from Porkbun's edit box (never type it),
+  owner pastes the same text in chat to compare -> 17 records. Then: delete the 2 stale `_acme-challenge` TXT (optional),
+  final full-list check, then Email Routing for hello@ (replaces the fwd1/fwd2.porkbun.com MX + Porkbun SPF), test it,
+  and only then change the nameservers at Porkbun. Don't use Porkbun's "Your Cloudflare: Connect" shortcut.
+- Account move: postponed until after the Cloudflare move.
+
 ## Update 2026-12-21: moving to a new Claude account (postponed: owner went back to Cloudflare step 4 first, 12-21)
 - Status check 12-21 (late): Cloudflare move steps 1-3 done; step 4 NOT started (sogilex.com, www, build all still
   `server: GitHub.com`; key sees only the sogilex.net zone, so a half-added sogilex.com zone would be invisible to it).
