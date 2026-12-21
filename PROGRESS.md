@@ -44,6 +44,31 @@ This repo is public: no keys, user IDs or private details here.
 - Environment: cloudflare-dns.com and dns.google were added to the Sogilex environment's allowed hosts for the DNS test,
   then removed again 12-21 (allowed hosts back to the earlier list). The live function doesn't need them (Supabase's network).
 
+## Update 2026-12-21: Flyers unpaused and rebuilt with AI (branch only, NOT live)
+- Why: the owner made their daughter's 1st-birthday flyer in Sogilex Flyers, then had to take it to Claude to get
+  the version they used (theme headline "First Trip Around the Sun", sun-ray artwork around a circle photo, wide
+  Facebook-event size, photo beside the text). The template engine can't do any of that by design. Owner decided:
+  unpause Flyers and rebuild it with AI (this reverses the 12-20 "websites only" decision for flyers only).
+- Build (branch `claude/eloquent-einstein-9pyl9h`, 929d8dd): `flyers/index.html` now loads `assets/flyer-designer.js`
+  + `flyer-designer.css`. Facts (main words, when, where, address, details, RSVP, fine print, host) + up to 4 photos
+  + optional look notes + "Use only my words" -> Edge Function `design-flyer` -> one fixed-size HTML page (sandboxed
+  frame, scripts off, CSP). Change by asking (+ quick chips), "Update the flyer" when facts change, redo at another
+  size, undo (last 4 versions, free), 3 headline ideas, "Words Sogilex added" list, overflow check with "Fix it".
+  Sizes: Letter, A4, Square, Story, Wide 1920x1005 (Facebook event). Save image = SVG foreignObject with fonts and
+  photos embedded (Safari may refuse, as before); Print or save PDF from a frame at the page size.
+  Old template flyers open with their facts moved into the new boxes. Posts still use flyers.js (unchanged).
+  Flyers link back in every Build menu bar.
+- Promise changed: from "every word is what you typed" to "never makes up a fact; any words Sogilex adds are listed".
+- Limits: `supabase/045_flyer_design.sql`: kind 'flyer_design', plan key `designs` (designs + changes): trial 6,
+  DIY/DFY 60/month, Basics 30/month, beta/comp 60/day, team 300/day. Estimated $0.10-0.25 each (not measured).
+- sogilex.com (this repo, same branch): Flyers back in SOGILEX_SERVICES (Services drop-down returns), section on
+  /services/, /flyers/ rewritten for the AI version, noindex removed, back in sitemap.xml. Homepage not changed.
+- Tested: browser test with stand-ins for the database and the AI (old flyer converts; design request carries facts,
+  photos, size; preview, change, undo, facts-changed notice, overflow warning, 1920x1005 PNG with fonts and photo).
+  NOT tested: a real design from Claude (needs 045 applied + design-flyer deployed), phones, Safari.
+- To go live: apply 045, deploy `design-flyer` (JWT verification off; it checks the user itself), make one real
+  flyer, then merge both branches to main. Account page usage meters don't show `designs` yet.
+
 ## Update 2026-12-20 (late): sogilex.com sells websites only (LIVE)
 - Owner + Blake decided: too many things to sell; everything goes under websites, add services only when customers ask.
   Usage at the time: 12 accounts; websites 7 users / 136 builds / 3 published; flyers, posts, invoices 1 user each; menus 0.

@@ -9,9 +9,15 @@ window.SOGILEX_SERVICES = [
     make: { href: 'https://build.sogilex.com/', text: 'Start creating' },
     about: { href: '/examples/', text: 'See examples' },
   },
+  {
+    id: 'flyers', label: 'Flyers', tag: '', title: 'Flyers',
+    blurb: 'Type the facts and add a photo: Sogilex designs the whole flyer, artwork and all, for print, Instagram or a Facebook event. Change anything by asking.',
+    make: { href: 'https://build.sogilex.com/flyers/', text: 'Make a flyer' },
+    about: { href: '/flyers/', text: 'How it works' },
+  },
 ];
 
-// Paused 2026-12: Sogilex sells websites only. These tools still work in Build, but aren't offered on the site.
+// Paused 2026-12: Sogilex sells websites (and, since 12-21, flyers designed by AI). These tools still work in Build, but aren't offered on the site.
 // To offer one again, move its entry back into SOGILEX_SERVICES above.
 window.SOGILEX_PAUSED_SERVICES = [
   {
@@ -19,12 +25,6 @@ window.SOGILEX_PAUSED_SERVICES = [
     blurb: 'Type your dishes and prices once, or read them from a photo. Print it, put it online behind a QR code, and change prices any time.',
     make: { href: 'https://build.sogilex.com/menus/', text: 'Make a menu' },
     about: { href: '/menus/', text: 'How it works' },
-  },
-  {
-    id: 'flyers', label: 'Flyers', tag: 'Beta', title: 'Flyers',
-    blurb: 'Event and promo flyers with one clear message, real typography and your own photos. Print it or save an image.',
-    make: { href: 'https://build.sogilex.com/flyers/', text: 'Make a flyer' },
-    about: { href: '/flyers/', text: 'How it works' },
   },
   {
     id: 'posts', label: 'Posts', tag: 'Beta', title: 'Social media posts',
