@@ -32,6 +32,13 @@ This repo is public: no keys, user IDs or private details here.
   final full-list check, then Email Routing for hello@ (replaces the fwd1/fwd2.porkbun.com MX + Porkbun SPF), test it,
   and only then change the nameservers at Porkbun. Don't use Porkbun's "Your Cloudflare: Connect" shortcut.
 - Account move: postponed until after the Cloudflare move.
+- **12-22: ON HOLD.** Owner got locked out of sign-in (typed the Cloudflare authenticator code into a GitHub 2FA
+  prompt; GitHub's temporary lockout). Nothing changed anywhere: Porkbun refused a save ("Duplicate record exists
+  locally" = no change), sites still `server: GitHub.com`. The key was copied from Porkbun but NOT yet added in
+  Cloudflare. **Pick up:** once sign-in works, Cloudflare -> sogilex.com -> DNS -> Records -> + Add record: TXT,
+  name `resend._domainkey.mail`, content pasted from Porkbun (copy from the pencil on the green TXT row, then close
+  with Cancel/x, NOT Save). Must start `p=MIGf` and end `AQAB`. Owner pastes it in chat to compare; counter = 17.
+  Watch: GitHub and Cloudflare each have their own authenticator entry; check which site is asking before typing a code.
 
 ## Update 2026-12-21: moving to a new Claude account (postponed: owner went back to Cloudflare step 4 first, 12-21)
 - Status check 12-21 (late): Cloudflare move steps 1-3 done; step 4 NOT started (sogilex.com, www, build all still
