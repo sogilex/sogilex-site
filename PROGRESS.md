@@ -1,6 +1,6 @@
 # Sogilex: where things stand
 
-Last updated 2026-12-21. **A new session should read this file first.**
+Last updated 2026-12-27. **A new session should read this file first.**
 This repo is public: no keys, user IDs or private details here.
 
 ## How to start the next session
@@ -18,6 +18,18 @@ This repo is public: no keys, user IDs or private details here.
 - Working style the owner asked for: be an advisor, not a yes-man (say when they're wrong and why, give
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
+
+## Update 2026-12-27: cost, abuse and accessibility limits (on branch claude/quirky-cerf-d0ca2r, NOT LIVE)
+- Checked against five public failures (hosting bill, ADA, open database, TCPA, runaway cloud bill). Already fine: RLS on
+  all 25 tables, no texting or calling feature, sogilex.com pages clean in axe.
+- Changed: migration 045 (one daily dollar ceiling for all AI tools, app_settings `ai_daily_usd` = 25; limits on stored
+  photo files, confirmation emails and waitlist sign-ups), message-email, build-site and edit-site prompts (names for
+  icon-only links, no marketing-text consent wording), Worker (labels), Build pages (link contrast, logo name, Shop h1),
+  homepage phone note.
+- Tested: SQL on local Postgres 16 incl. 20 at once; message-email with a fake backend; Worker in miniflare; axe on 11
+  pages x 2 widths signed out: clean. NOT tested: signed-in screens in axe, a real AI build with the new prompt lines.
+- **Go live in this order:** migration 045 -> message-email, build-site, edit-site (JWT verification stays off) -> merge both
+  branches to main -> Worker.
 
 ## Cloudflare move step 4 IN PROGRESS (12-21, stopped mid-way; read this first)
 - Porkbun checked: DNSSEC OFF (0 registry records), no CAA records. URL forwarding "Configured" = Porkbun's default
