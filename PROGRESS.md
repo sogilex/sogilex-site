@@ -1,6 +1,6 @@
 # Sogilex: where things stand
 
-Last updated 2026-12-27. **A new session should read this file first.**
+Last updated 2026-12-28. **A new session should read this file first.**
 This repo is public: no keys, user IDs or private details here.
 
 ## How to start the next session
@@ -19,7 +19,7 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
-## Update 2026-12-27: cost, abuse and accessibility limits (on branch claude/quirky-cerf-d0ca2r, NOT LIVE)
+## Update 2026-12-27: cost, abuse and accessibility limits (LIVE 12-28)
 - Checked against five public failures (hosting bill, ADA, open database, TCPA, runaway cloud bill). Already fine: RLS on
   all 25 tables, no texting or calling feature, sogilex.com pages clean in axe.
 - Changed: migration 045 (one daily dollar ceiling for all AI tools, app_settings `ai_daily_usd` = 25; limits on stored
@@ -28,8 +28,10 @@ This repo is public: no keys, user IDs or private details here.
   homepage phone note.
 - Tested: SQL on local Postgres 16 incl. 20 at once; message-email with a fake backend; Worker in miniflare; axe on 11
   pages x 2 widths signed out: clean. NOT tested: signed-in screens in axe, a real AI build with the new prompt lines.
-- **Go live in this order:** migration 045 -> message-email, build-site, edit-site (JWT verification stays off) -> merge both
-  branches to main -> Worker.
+- Live: migration 045; message-email v9, build-site v22, edit-site v9 (JWT verification off, as before); both mains; Worker.
+  045 was checked on the live database in a rolled-back transaction.
+- The owner plans to market to businesses by phone, text and email (12-28). So no page may promise "no marketing calls or
+  texts", and form phone numbers aren't consent to marketing texts.
 
 ## Cloudflare move step 4 IN PROGRESS (12-21, stopped mid-way; read this first)
 - Porkbun checked: DNSSEC OFF (0 registry records), no CAA records. URL forwarding "Configured" = Porkbun's default
