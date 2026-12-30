@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sogilex · Privacy policy</title>
-<meta name="description" content="What Sogilex collects, why, who else handles it, and how to delete it. No ads, no tracking, never sold.">
+<meta name="description" content="What Sogilex collects, why, who else handles it, and how to delete it. No ads, no tracking cookies, never sold.">
 <meta name="theme-color" content="#120A18">
 <meta property="og:title" content="Sogilex · Privacy policy">
-<meta property="og:description" content="What Sogilex collects, why, who else handles it, and how to delete it. No ads, no tracking, never sold.">
+<meta property="og:description" content="What Sogilex collects, why, who else handles it, and how to delete it. No ads, no tracking cookies, never sold.">
 <meta property="og:url" content="https://sogilex.com/privacy/">
 <meta property="og:image" content="https://sogilex.com/assets/og.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://sogilex.com/privacy/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/unbounded-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/scene.js" defer></script>
@@ -23,6 +24,7 @@
 <!-- Phones: hide the full menu before first paint (no jump when nav.js adds the Menu button); if nav.js never runs, show the plain menu again. -->
 <script>document.documentElement.classList.add('nav-js');addEventListener('load',function(){if(!document.querySelector('.nav-btn'))document.documentElement.classList.remove('nav-js')});</script>
 <script src="/assets/nav.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +61,7 @@
           <a class="crumb" href="/">SOGILEX / PRIVACY POLICY</a>
           <h1 id="hero-title">Privacy policy</h1>
           <p class="lede" data-horizon>What we collect, why, who else handles it, and how to have it deleted. In plain words.</p>
-          <p class="muted">Last updated November 30, 2026.</p>
+          <p class="muted">Last updated December 30, 2026.</p>
         </div>
       </div>
     </section>
@@ -73,7 +75,7 @@
           <h2>The short version</h2>
           <ul>
             <li>We collect what you give us to make your websites, menus, flyers, posts and invoices, and what we need to run your account.</li>
-            <li>No ads, no tracking or analytics scripts, and we never sell your information.</li>
+            <li>No ads and no tracking cookies, and we never sell your information. We count visits to sogilex.com without cookies.</li>
             <li>Some features send your words or pictures to an AI service (Anthropic) to do their job. Those features are listed below.</li>
             <li>Only what you choose to publish is public. Everything else is private to your account.</li>
             <li>Email us and we'll delete your account and everything in it.</li>
@@ -87,6 +89,7 @@
             <li><b>Messages to your published site:</b> what a visitor types into your site's contact form. We store it for you, show it in Build and email it to the address you chose. To limit abuse we keep a scrambled code made from the visitor's internet address, not the address itself.</li>
             <li><b>Forms on sogilex.com:</b> if you ask for a free sample menu or sign up for Menus updates, what you type there (for example your name, restaurant, email and phone).</li>
             <li><b>Usage records:</b> when you build, edit, write a caption or read a menu from a photo, and how much AI processing it used, so we can keep the daily limits and our costs under control.</li>
+            <li><b>Visits to sogilex.com:</b> which pages are viewed, the site that sent the visitor, the country, the type of browser and device, and how fast pages load. We use Cloudflare Web Analytics, which sets no cookies. We skip browsers that send a "do not track" signal. The tool pages at build.sogilex.com don't use it.</li>
             <li><b>Server logs:</b> the services that host Sogilex keep standard logs, such as internet addresses and times of requests, for security and troubleshooting.</li>
           </ul>
 
@@ -104,7 +107,7 @@
           <ul>
             <li><b>Supabase:</b> sign-in, the database and private file storage.</li>
             <li><b>Anthropic:</b> the AI features above.</li>
-            <li><b>Cloudflare:</b> hosting for published sites and online menus at sogilex.net, and the "are you human" check (Turnstile) on the sign-in page, which looks at your browser and device to stop bots.</li>
+            <li><b>Cloudflare:</b> hosting for published sites and online menus at sogilex.net, and the "are you human" check (Turnstile) on the sign-in page, which looks at your browser and device to stop bots. Also visit counts for sogilex.com.</li>
             <li><b>GitHub Pages:</b> hosting for sogilex.com and the tool pages.</li>
             <li><b>Resend:</b> sending sign-in codes and message emails.</li>
             <li><b>Our email provider:</b> receiving mail sent to hello@sogilex.com.</li>

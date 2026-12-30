@@ -1,6 +1,6 @@
 # Sogilex: where things stand
 
-Last updated 2026-12-28. **A new session should read this file first.**
+Last updated 2026-12-30. **A new session should read this file first.**
 This repo is public: no keys, user IDs or private details here.
 
 ## How to start the next session
@@ -18,6 +18,19 @@ This repo is public: no keys, user IDs or private details here.
 - Working style the owner asked for: be an advisor, not a yes-man (say when they're wrong and why, give
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
+
+## Update 2026-12-30: "20 things" checklist (on branch claude/quirky-cerf-d0ca2r in both repos, NOT LIVE)
+- Worker, every customer site without republishing: tab icon (/favicon.svg, first letter of the name), a Privacy link in
+  the "Made with Sogilex" line with a page at /privacy, and a real "Page not found" (404) instead of a silent jump home.
+  The privacy page describes what the Worker, Supabase and Resend do with visitor data: keep it true if they change.
+- sogilex.com: phone-only sticky "Get a free sample" (assets/sticky.js: home, plans, services, examples), iPhone icon,
+  assets/analytics.js (Cloudflare Web Analytics) + privacy policy text. Build: iPhone icon, share image and tags.
+- **Analytics is OFF until its token is in assets/analytics.js** (our Cloudflare key can't create it): owner adds
+  sogilex.com under Cloudflare > Web Analytics, with automatic setup off, and pastes the token. Put it in before merging,
+  because the new privacy text says visits are counted.
+- Tested: Worker 27/27 in miniflare on copies of live pages (home page otherwise byte-identical); sticky button and
+  analytics switch in a browser; axe clean on the pages checked.
+- To ship: token -> merge both to main -> deploy the Worker (check live == main first).
 
 ## Update 2026-12-27: cost, abuse and accessibility limits (LIVE 12-28)
 - Checked against five public failures (hosting bill, ADA, open database, TCPA, runaway cloud bill). Already fine: RLS on

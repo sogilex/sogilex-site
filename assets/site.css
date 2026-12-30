@@ -435,3 +435,12 @@ main .label, main .crumb, main .sample-note { text-shadow: 0 0 1px var(--halo), 
 .after-beta h3 { margin: 0; font-family: var(--head); font-weight: 500; font-size: 22px; }
 .after-beta p { margin: 0; max-width: 44rem; }
 .example-how li { overflow-wrap: anywhere; } /* long addresses like sweetanniephotography.sogilex.net wrap on 320px phones */
+
+/* phones: the "Get a free sample" button that stays in reach (assets/sticky.js) */
+.sticky-cta { display: none; }
+@media (max-width: 640px) {
+  .sticky-cta:not([hidden]) { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(18, 10, 24, 0.94); border-top: 1px solid var(--border); }
+  .sticky-cta .btn { width: 100%; justify-content: center; box-shadow: none; }
+  html:has(.sticky-cta:not([hidden])) { scroll-padding-bottom: 88px; }
+}
+@media print { .sticky-cta { display: none !important; } }
