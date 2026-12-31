@@ -1,6 +1,6 @@
 # Sogilex: where things stand
 
-Last updated 2026-12-28. **A new session should read this file first.**
+Last updated 2026-12-30. **A new session should read this file first.**
 This repo is public: no keys, user IDs or private details here.
 
 ## How to start the next session
@@ -19,12 +19,14 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
-## Flyer makeover (built 2026-12-30, NOT LIVE: on branch claude/peaceful-hypatia-2d1140 in both repos)
-- Upload an old flyer/post (picture, screenshot, PDF) in Flyers or Posts: the new Edge Function `read-flyer` reads the words
-  into the form, on a NEW flyer. Its pictures are never reused; the owner adds real photos. A note asks them to check the facts.
+## Flyer makeover (LIVE 2026-12-30; a real AI read is NOT tested yet)
+- Upload an old flyer/post (picture, screenshot, PDF) in Flyers or Posts: the Edge Function `read-flyer` (v1, verify_jwt on,
+  like read-menu) reads the words into the form, on a NEW flyer. Its pictures are never reused; the owner adds real photos.
+  A note asks them to check the facts.
 - New layout "Big photos" (photos edge to edge, price bar). Makeovers use the menu-reading allowance (`imports`); no migration.
-- Tested with a faked account and faked AI answer. NOT tested: a real AI read. To go live, in this order: privacy page
-  (sogilex-site main), deploy `read-flyer` (JWT verification off), try real flyers, then sogilex-build main.
+- Tested: page with a faked account and faked AI answer; function with faked services; live: boots, CORS, 401 signed out.
+  **Next: the owner tries real flyers on their phone** (sign-in has Turnstile, so Claude can't). Check wording and prices.
+- Flyers and Posts are still unlinked from sogilex.com (12-20 decision).
 
 ## Update 2026-12-27: cost, abuse and accessibility limits (LIVE 12-28)
 - Checked against five public failures (hosting bill, ADA, open database, TCPA, runaway cloud bill). Already fine: RLS on
