@@ -1,0 +1,51 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:U;font-weight:600;src:url(../../../assets/fonts/unbounded-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:400;src:url(../../../assets/fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../../../assets/fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:J;src:url(../../../assets/fonts/jetbrains-mono-latin-400-normal.woff2)}
+@font-face{font-family:M;font-weight:600;src:url(../../../assets/fonts/montserrat-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#120A18;color:#F7EFF3;font-family:I}
+#bg{position:absolute;inset:0;width:1080px;height:1920px}
+.s{position:absolute;inset:0;visibility:hidden}.s>*,.a{position:absolute}
+h1{font:600 104px/1.12 U;letter-spacing:-.02em;white-space:nowrap}h2{font:600 94px/1.14 U;letter-spacing:-.02em;white-space:nowrap}
+.g{background:linear-gradient(90deg,#F0458F,#FF9A4D);-webkit-background-clip:text;color:transparent}
+.m{font:400 26px J;letter-spacing:.14em;color:#D3C3D9;white-space:nowrap}
+.p{font-size:38px;line-height:1.45;color:#E0D3E5}
+.c{left:0;width:1080px;text-align:center}
+.win{border-radius:20px;overflow:hidden;border:1px solid #4A3357;background:#1B1024;box-shadow:0 50px 120px #000a}
+.bar{height:52px;display:flex;align-items:center;gap:10px;padding:0 20px;font:400 20px J;color:#BBA9C2}.bar i{width:13px;height:13px;border-radius:9px;background:#4A3357}.bar span{margin-left:14px}
+.win img{display:block;width:100%}
+.tag{font:400 22px J;letter-spacing:.08em;background:#120A18ee;border:1px solid #6a4d7a;border-radius:30px;padding:9px 20px;color:#F7EFF3;white-space:nowrap}
+.bub{border-radius:34px;padding:26px 34px;font-size:34px;line-height:1.35}
+.btn{border-radius:60px;padding:28px 54px;font-weight:600;font-size:38px;white-space:nowrap}
+.row{display:flex;justify-content:space-between;font-size:46px;padding:22px 24px;margin:0 -24px;border-radius:16px;position:relative}.row b{font-weight:600}#new{position:absolute;right:24px;color:#b3195f}.f{position:absolute;left:0;top:0;width:510px;height:1020px}#ln{position:absolute;top:0;width:8px;height:1020px;background:linear-gradient(#F0458F,#FF9A4D);box-shadow:0 0 40px 10px #F0458F}.pin{font-weight:600;font-size:42px;line-height:1.2;padding:18px 28px;border-radius:22px;box-shadow:0 16px 50px #000c}.bad{background:#c8203c;color:#fff}.ok{background:#F7EFF3;color:#1a0a14}</style><canvas id=bg></canvas>
+<div class=s id=s1><h1 class=c style="top:215px;font-size:84px" data-i=-2 data-o=7.35>Would you call<br><span class=g>this business?</span></h1>
+<h1 class=c style="top:215px;font-size:84px" data-i=8.1>Same business.</h1><h1 class=c style="top:309px;font-size:84px" data-i=9.15><span class=g>New website.</span></h1>
+<div id=ph style="left:277px;top:445px;width:526px;height:1036px;border-radius:54px;border:8px solid #4A3357;background:#000;overflow:hidden;box-shadow:0 50px 120px #000a"><img class=f src="before.png"><div id=aft class=f><img class=f id=hero src="../../../examples/evergreen-phone.jpg"><img class=f id=c0><img class=f id=c1><img class=f id=c2></div><div id=ln></div></div>
+<div class=tag style="left:0;width:fit-content;right:0;margin:auto;top:1456px" data-i=-2 data-o=8.1><b>BEFORE</b> · made-up example</div><div class=tag style="left:0;width:fit-content;right:0;margin:auto;top:1456px" data-i=9><b>AFTER</b> · Sogilex demo site</div>
+<div class="pin bad" style="left:60px;top:640px" data-i=3.0 data-o=7.35>Old hours</div>
+<div class="pin bad" style="right:60px;top:930px" data-i=4.15 data-o=7.35>Tiny text</div>
+<div class="pin bad" style="left:60px;top:1200px" data-i=5.4 data-o=7.35>No easy way<br>to get a quote</div>
+<div class="pin ok" style="right:60px;top:760px" data-i=10.4 data-o=99>Clear prices</div>
+<div class="pin ok" style="left:60px;top:980px" data-i=11.5 data-o=99>Photos of<br>the work</div>
+<div class="pin ok" style="right:60px;top:1225px" data-i=12.7 data-o=99>Free quote<br>button</div>
+</div>
+<div class=s id=s2><h1 class=c style="top:490px;font-size:88px" data-i=.1>See yours first.</h1><div class=btn style="left:190px;top:680px;width:700px;font-size:54px;text-align:center;background:linear-gradient(90deg,#F0458F,#FF9A4D);color:#1a0a14" data-i=1.25>Get a free sample</div>
+<div class=c style="top:880px;font:600 104px U" data-i=2>sogilex.com</div><div class="c" style="top:1080px;font:600 44px M;letter-spacing:.12em;padding-left:.12em" data-i=2.3>SOGILEX</div></div>
+<script>{let s=7;Math.random=()=>(s=(s*16807)%2147483647)/2147483647}</script><script src="../../../assets/scene.js"></script><script>
+const $=i=>document.getElementById(i),T=[0,15.6,20.4],cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),4);
+const sc=new SunsetScene();sc.canvas=$('bg');sc.ctx=$('bg').getContext('2d');sc.w=0;sc.resize();sc.nodes.forEach(n=>n.y0=n.y);
+const msg="A lawn care company in St. Louis. Dark and bold, with our photos, hours and a free quote button.";
+const imgs=[],C=[[],[],[]];async function load(){for(let c=0;c<3;c++)for(let i=0;i<96;i++){const m=new Image;m.src=`clip/${c}-${String(i).padStart(3,'0')}.jpg`;C[c].push(m);imgs.push(m)}await Promise.all([...imgs,...document.images].filter(m=>m.src).map(m=>m.decode()));
+await Promise.all(['600 20px U','400 20px I','600 20px I','20px J','600 20px M'].map(f=>document.fonts.load(f)))}
+async function seek(F){const t=F/30;sc.progress=0;sc.scroll=0;
+ // sun high at start and end, low behind busy scenes
+ const d=1-eo((t-15.6)/1.2);sc.anchorY=1600+d*60;sc.progress=d*.3;
+ sc.nodes.forEach(n=>n.y=n.y0-.12*n.d*F+11200);sc.frame(t*1000);
+ for(let k=0;k<2;k++){const el=$('s'+(k+1)),u=t-T[k],L=T[k+1]-T[k],on=u>=0&&u<L;el.style.visibility=on?'visible':'hidden';if(!on)continue;
+  const out=k<1?cl((u-L+.3)/.3):0;el.style.opacity=1-out;el.style.transform=`translateY(${-30*out*out}px)`;
+  el.querySelectorAll('[data-i]').forEach(e=>{const v=eo((u-e.dataset.i)/.7);e.style.opacity=v*(1-cl((u-(e.dataset.o??999))/.25));e.style.transform=`translateY(${(1-v)*46}px)`});
+  if(k==0){const w=cl((u-8.15)/1.15),x=w*w*(3-2*w)*510;$('aft').style.clipPath=`inset(0 ${510-x}px 0 0)`;$('ln').style.left=x-4+'px';$('ln').style.opacity=w>0&&w<1?1:0;
+   for(const[c,a]of[[0,10.25],[1,11.45],[2,12.65]]){const v=cl((u-a)/.25),e=$('c'+c);e.style.opacity=v;if(v>0){e.src=C[c][Math.min(95,Math.max(0,Math.round((u-a)*30)))].src;await e.decode()}}}
+ }}
+</script>
