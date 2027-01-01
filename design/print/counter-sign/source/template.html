@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sogilex counter sign maker</title>
+<style>/*FONTS*/
+*{box-sizing:border-box;margin:0}body{font-family:I,system-ui,sans-serif;color:#1C1022;background:#EFE8EC;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.app{display:grid;grid-template-columns:380px 1fr;gap:36px;max-width:1120px;margin:0 auto;padding:32px 24px}
+form{background:#fff;border-radius:18px;padding:24px;display:grid;gap:14px;align-content:start}h1{font:600 24px/1.2 U}form p{font-size:14px;line-height:1.45;color:#5b4a56}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}input,select{font:400 16px I,system-ui;padding:10px 12px;border:1.5px solid #8b7a86;border-radius:10px;width:100%;background:#fff;color:inherit}input[type=color]{height:44px;padding:4px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #C92A73;outline-offset:2px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ck{display:flex;gap:10px;align-items:center}.ck input{width:20px;height:20px}
+button{font:600 17px I,system-ui;border:0;border-radius:40px;padding:14px;background:linear-gradient(90deg,#F0458F,#FF9A4D);color:#1a0a14;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}#msg{min-height:20px;font-weight:600;color:#A3123F}
+.stage{display:flex;justify-content:center;align-items:flex-start}
+.sign{position:relative;background:#fff;color:#1C1022;width:5in;height:7in;padding:.42in .4in .3in;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 20px 60px #0003;overflow:hidden}
+.sign.s46{width:4in;height:6in;padding:.34in .32in .24in}.sign i{position:absolute;left:0;top:0;width:100%;height:.14in;background:var(--c)}
+.nm{font-weight:600;font-size:17pt;line-height:1.2;overflow-wrap:anywhere;max-width:100%}.hl{font:600 29pt/1.1 U;letter-spacing:-.02em;color:var(--c);margin-top:.14in;max-width:100%}.sb{font-size:12.5pt;line-height:1.35;margin-top:.1in}
+.qr{width:3.5in;height:3.5in;margin:auto 0}.qr svg{width:100%;height:100%;display:block}.ur{font-weight:600;font-size:13pt;overflow-wrap:anywhere;max-width:100%}.by{font-size:8.5pt;color:#5b4a56;margin-top:.13in}
+.s46 .nm{font-size:14pt}.s46 .hl{font-size:23pt}.s46 .sb{font-size:11pt}.s46 .qr{width:2.95in;height:2.95in}.s46 .ur{font-size:11pt}
+@media(max-width:860px){.app{grid-template-columns:1fr}}
+@media print{body{background:#fff}.app{display:block;padding:0;max-width:none}form{display:none}.stage{display:block}.sign{box-shadow:none;outline:.5pt dashed #b9aeb4;margin:.5in auto 0}}
+@page{size:letter;margin:0}</style></head><body>
+<div class="app"><form id="f" onsubmit="return false">
+<h1>Counter sign maker</h1><p>For a client's counter. It sends their customers to their own site. Our credit stays small.</p>
+<label>Business name<input id="name" maxlength="50" value=""></label>
+<label>What's it for?<select id="kind"></select></label>
+<label>Web address the code opens<input id="url" inputmode="url" placeholder="their-name.sogilex.net" maxlength="200"></label>
+<div class="row"><label>Their color<input id="color" type="color" value="#8a1f4b"></label><label>Size<select id="size"><option value="">5 × 7 in</option><option value="s46">4 × 6 in</option></select></label></div>
+<label class="ck"><input id="by" type="checkbox" checked>Show "Website by Sogilex"</label>
+<button id="go" type="button" disabled>Print or save as PDF</button><div id="msg" role="status"></div>
+<p>Scan the printed sign with your own phone before you hand it over. Ask the client before you keep our credit on it.</p></form>
+<div class="stage"><div class="sign" id="sign"><i></i><div class="nm" id="o-name"></div><div class="hl" id="o-hl"></div><div class="sb" id="o-sb"></div><div class="qr" id="o-qr"></div><div class="ur" id="o-url"></div><div class="by" id="o-by">Website by Sogilex · sogilex.com</div></div></div></div>
+<script>/*QR*/</script><script>
+(()=>{const $=i=>document.getElementById(i);
+const K={site:['Find us online','Find us online.','Hours, photos and how to reach us.'],menu:['Menu','Scan for our menu.','Today\'s dishes and prices.'],quote:['Free quote','Get a free quote.','Tell us what you need. We\'ll get back to you.'],book:['Booking','Book your next visit.','Pick a time from your phone.'],shop:['Shop','See what\'s in stock.','Browse and order from your phone.'],review:['Review','How did we do?','Your review helps others find us.']};
+for(const[k,v]of Object.entries(K))$('kind').append(new Option(v[0],k));
+const L=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255].map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)};
+function address(t){t=t.trim();if(!t)return null;if(!/^https?:\/\//i.test(t))t='https://'+t;try{const u=new URL(t);return/^https?:$/.test(u.protocol)&&/\.[a-z]{2,}$/i.test(u.hostname)&&!u.username?u:null}catch{return null}}
+function draw(){const k=K[$('kind').value],u=address($('url').value),name=$('name').value.trim();let c=$('color').value,m='';
+// too pale to read on white: darken until it passes 4.5:1
+if(1.05/(L(c)+.05)<4.5){let[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));for(let i=0;i<40&&1.05/(L(c)+.05)<4.5;i++){[r,g,b]=[r,g,b].map(v=>Math.round(v*.93));c='#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('')}m='That color is hard to read on white, so the sign uses a darker shade.'}
+$('sign').className='sign '+$('size').value;$('sign').style.setProperty('--c',c);$('o-name').textContent=name||'Business name';$('o-hl').textContent=k[1];$('o-sb').textContent=k[2];$('o-by').style.display=$('by').checked?'':'none';
+const show=u?(u.hostname.replace(/^www\./,'')+u.pathname.replace(/\/$/,'')):'their-address.com';$('o-url').textContent=show.length>42?u.hostname.replace(/^www\./,''):show;
+$('o-qr').innerHTML='';if(u){const q=qrcode(0,'M');q.addData(u.href);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+4} ${y+4}h1v1h-1z`;$('o-qr').innerHTML=`<svg viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="QR code"><path d="${d}" fill="#000"/></svg>`}
+else{$('o-qr').innerHTML='<div style="width:100%;height:100%;border:2px dashed #b9aeb4;border-radius:12px;display:grid;place-items:center;color:#5b4a56;font-size:11pt">QR code goes here</div>';if($('url').value.trim())m='Check that web address.'}
+$('go').disabled=!(u&&name);$('msg').textContent=m;document.title=(name||'Counter sign')+' sign'}
+$('f').addEventListener('input',draw);$('go').addEventListener('click',()=>print());draw()})();
+</script></body></html>
