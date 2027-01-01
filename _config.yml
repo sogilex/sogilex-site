@@ -13,6 +13,7 @@ exclude:
   - design/intro-video/README.md
   - design/posts/README.md
   - design/logos/README.md
+  - design/print/README.md
   - design/team-profile/README.md
   - scripts
   - supabase
