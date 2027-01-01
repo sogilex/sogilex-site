@@ -8,6 +8,7 @@
 - `sogilex-ad-49-a-month.mp4`: 18.3 s, vertical. What Done for you includes, as a receipt.
 - `sogilex-launch-now-open.mp4`: 18.8 s, vertical. Launch day: everything in one place, the sign flips to OPEN.
 - `sogilex-launch-get-paid.mp4`: 17.4 s, vertical. Trades: quotes and invoices. Made-up customers.
+- `sogilex-launch-owner-built.mp4`: 18.6 s, vertical. The Sweet Annie ad without "free during the beta": use this one from launch on.
 - `sogilex-intro-vertical.mp4`: 33 s, 1080x1920, both offers.
 - `sogilex-intro-rough-cut.mp4`: 33 s, 1920x1080, both offers.
 
@@ -25,6 +26,7 @@ Edit the text in the HTML file, then from `source/`:
 | Makeover | `makeover.html`, `before.html` | `clip.js` (makes `clip/`) | `rendermk.js` | `musicmk.py`, then `mixmk.sh` | `framesmk/` |
 | Three ads (A owner-built, B menus, C $49) | `adA.html` `adB.html` `adC.html` | `cap3.js` for A (makes `clip/`) | `renderA.js` `renderB.js` `renderC.js` | `mixad.sh A 17.6`, `B 17.3`, `C 18.3` | `framesA/` `framesB/` `framesC/` |
 | Launch (D now open, E get paid) | `adD.html` `adE.html` | none | `renderD.js` `renderE.js` | `mixad.sh D 18.8`, `E 17.4` | `framesD/` `framesE/` |
+| Sweet Annie ad, launch version | `adF.html` | `cap3.js` | `renderF.js` | `mixad.sh F 18.6` | `framesF/` |
 | 33 s vertical | `vertical.html` | `tourv.js` | `renderv.js` | `music.py` | `framesv/` |
 | 33 s wide | `index.html` | `tour.js` | `render.js` | `music.py` | `frames/` |
 
@@ -48,6 +50,7 @@ Saying the name: it's "sojilex" (soft g, like j). Spell it "Sojilex" in any text
 
 ## When the beta ends
 
-These say or show "free during the beta" and must be changed or retired at the switch-over: `sogilex-ad-owner-built`, `sogilex-intro-vertical`,
-`sogilex-intro-rough-cut`. The two launch videos mention no beta, price or date, so they hold before and after.
+These say or show "free during the beta" and must be changed or retired at the switch-over: `sogilex-ad-owner-built`
+(replaced by `sogilex-launch-owner-built`), `sogilex-intro-vertical`,
+`sogilex-intro-rough-cut`. The `sogilex-launch-` videos mention no beta, price or date, so they hold before and after.
 `sogilex-launch-now-open` is for launch day itself: it shows "Opening soon" turning into "OPEN".
