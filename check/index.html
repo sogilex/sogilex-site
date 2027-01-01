@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free website check · Is your business website doing its job?</title>
+<meta name="description" content="Five quick questions about your business website, with how to fix anything that is off. Takes about a minute. No sign-up and no email needed.">
+<meta name="theme-color" content="#120A18">
+<meta property="og:title" content="Free website check · Is your business website doing its job?">
+<meta property="og:description" content="Five quick questions about your business website, with how to fix anything that is off. Takes about a minute. No sign-up and no email needed.">
+<meta property="og:url" content="https://sogilex.com/check/">
+<meta property="og:image" content="https://sogilex.com/assets/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sogilex: websites for local businesses, designed for you and kept up to date.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sogilex.com/check/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/unbounded-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/scene.js" defer></script>
+<script src="/assets/services.js" defer></script>
+<!-- Phones: hide the full menu before first paint (no jump when nav.js adds the Menu button); if nav.js never runs, show the plain menu again. -->
+<script>document.documentElement.classList.add('nav-js');addEventListener('load',function(){if(!document.querySelector('.nav-btn'))document.documentElement.classList.remove('nav-js')});</script>
+<script src="/assets/nav.js" defer></script>
+<script src="/assets/check.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sunset" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D91E8C"/><stop offset="0.55" stop-color="#F2496B"/><stop offset="1" stop-color="#FF9A4D"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 124 102"><rect x="0" y="50" width="64" height="52" rx="11" fill="url(#sunset)"/><rect x="60" y="0" width="64" height="52" rx="11" fill="url(#sunset)"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<div class="page">
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="/" aria-label="Sogilex home"><svg width="34" height="28" aria-hidden="true"><use href="#mark"/></svg><span class="wordmark">SOGILEX</span></a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li class="nav-services"><a href="/services/">Services</a></li>
+          <li><a href="/plans/">Pricing</a></li>
+          <li><a href="/examples/">Examples</a></li>
+          <li><a href="/#rules">How we design</a></li>
+          <li><a class="btn btn-ghost btn-sm" href="https://build.sogilex.com/">Start creating</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero hero check-hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <a class="crumb" href="/">SOGILEX / WEBSITE CHECK</a>
+          <h1 id="hero-title">Is your website <span class="glow-text">doing its job?</span></h1>
+          <p class="lede">Five quick questions, and how to fix anything that's off. Have your phone handy. No sign-up, no email.</p>
+          <div class="actions" data-horizon>
+            <a class="btn btn-primary" href="#check">Start the check</a>
+            <a class="btn btn-ghost" href="/#sample-form" id="no-site">I don't have a website</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="check-title">
+      <div class="wrap">
+        <h2 class="h2" id="check-title">Five things customers notice first</h2>
+        <form id="check-form" novalidate>
+          <div class="check-list">
+            <fieldset class="panel check-q" data-id="hours" data-short="Hours don&#39;t match">
+              <legend><span class="check-n" aria-hidden="true">1</span>Do your hours match everywhere?</legend>
+              <p class="muted">Look at your website, then search your business on Google. Are the hours the same?</p>
+              <div class="check-a">
+                <label><input type="radio" name="hours" value="yes"><span>Yes</span></label>
+                <label><input type="radio" name="hours" value="no"><span>No</span></label>
+                <label><input type="radio" name="hours" value="unsure"><span>Not sure</span></label>
+              </div>
+              <p class="check-tip"><strong>How to fix it:</strong> Make your website and your Google listing say the same thing. You can edit the Google side for free by searching your business while signed in to the account that manages it.</p>
+            </fieldset>
+            <fieldset class="panel check-q" data-id="phone" data-short="Phone number doesn&#39;t tap to call">
+              <legend><span class="check-n" aria-hidden="true">2</span>Does your phone number call when tapped?</legend>
+              <p class="muted">Open your site on a phone and tap the number. It should start a call.</p>
+              <div class="check-a">
+                <label><input type="radio" name="phone" value="yes"><span>Yes</span></label>
+                <label><input type="radio" name="phone" value="no"><span>No</span></label>
+                <label><input type="radio" name="phone" value="unsure"><span>Not sure</span></label>
+              </div>
+              <p class="check-tip"><strong>How to fix it:</strong> Your number needs to be a tap-to-call link, not plain text or part of a picture. Whoever edits your site can usually do this in a few minutes.</p>
+            </fieldset>
+            <fieldset class="panel check-q" data-id="read" data-short="Hard to read on a phone">
+              <legend><span class="check-n" aria-hidden="true">3</span>Can you read it on a phone without zooming?</legend>
+              <p class="muted">Hold your phone the way you normally would. If you have to pinch or scroll sideways, answer no.</p>
+              <div class="check-a">
+                <label><input type="radio" name="read" value="yes"><span>Yes</span></label>
+                <label><input type="radio" name="read" value="no"><span>No</span></label>
+                <label><input type="radio" name="read" value="unsure"><span>Not sure</span></label>
+              </div>
+              <p class="check-tip"><strong>How to fix it:</strong> Most older sites were built for computers. This usually means a newer design that fits phones, rather than a quick fix.</p>
+            </fieldset>
+            <fieldset class="panel check-q" data-id="message" data-short="Messages don&#39;t get through">
+              <legend><span class="check-n" aria-hidden="true">4</span>Can a customer send you a message?</legend>
+              <p class="muted">Fill in your own contact form, or tap your email link. Did the message reach you?</p>
+              <div class="check-a">
+                <label><input type="radio" name="message" value="yes"><span>Yes</span></label>
+                <label><input type="radio" name="message" value="no"><span>No</span></label>
+                <label><input type="radio" name="message" value="unsure"><span>Not sure</span></label>
+              </div>
+              <p class="check-tip"><strong>How to fix it:</strong> If nothing arrived, check your spam folder first. Then check which email address the form sends to. It may be an old one.</p>
+            </fieldset>
+            <fieldset class="panel check-q" data-id="price" data-short="Prices or menu are hard to find">
+              <legend><span class="check-n" aria-hidden="true">5</span>Can someone find your prices or menu in 10 seconds?</legend>
+              <p class="muted">Start from the top of your home page and time yourself. Starting prices count.</p>
+              <div class="check-a">
+                <label><input type="radio" name="price" value="yes"><span>Yes</span></label>
+                <label><input type="radio" name="price" value="no"><span>No</span></label>
+                <label><input type="radio" name="price" value="unsure"><span>Not sure</span></label>
+              </div>
+              <p class="check-tip"><strong>How to fix it:</strong> Put your menu or a few starting prices one tap from the top. Even "from $45" answers the question most people came with.</p>
+            </fieldset>
+          </div>
+          <div class="check-go" hidden>
+            <button class="btn btn-primary" type="submit">See my result</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="panel check-result" id="check-result" tabindex="-1" aria-labelledby="result-title" hidden>
+          <p class="check-score"><strong id="score">0</strong> of 5</p>
+          <h3 id="result-title"></h3>
+          <p class="muted" id="result-text"></p>
+          <ul id="result-list"></ul>
+          <div class="actions">
+            <a class="btn btn-primary" id="result-cta" href="/#sample-form">Get a free sample</a>
+            <button class="btn btn-ghost" type="button" id="again">Check again</button>
+          </div>
+          <p class="muted check-small" id="result-note">We design the top of a new website for you, free, so you can see it before paying anything. Your result goes into the form's notes, where you can change or delete it.</p>
+        </div>
+        <p class="muted check-small">Your answers stay in your browser. We only see them if you send us the form.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer solid">
+    <div class="wrap">
+      <span><svg width="22" height="18" aria-hidden="true"><use href="#mark"/></svg>© 2026 Sogilex</span>
+      <span class="foot-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:hello@sogilex.com">hello@sogilex.com</a></span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

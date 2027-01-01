@@ -444,3 +444,37 @@ main .label, main .crumb, main .sample-note { text-shadow: 0 0 1px var(--halo), 
   html:has(.sticky-cta:not([hidden])) { scroll-padding-bottom: 88px; }
 }
 @media print { .sticky-cta { display: none !important; } }
+
+/* ---------- /check/: the website check ---------- */
+.check-hero .wrap { min-height: 560px; }
+#check .wrap { align-items: stretch; }
+.check-list { display: grid; gap: 18px; max-width: 760px; }
+.check-q { margin: 0; padding: 24px 26px; border-radius: 20px; min-width: 0; }
+.check-q legend { float: left; width: 100%; padding: 0; font-weight: 600; font-size: 20px; line-height: 1.35; display: flex; gap: 14px; align-items: baseline; }
+.check-q legend + * { clear: both; }
+.check-q > p { margin: 0; padding: 8px 0 0; }
+.check-n { font-family: var(--head); color: var(--amber); }
+.check-a { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.check-a label { position: relative; cursor: pointer; }
+.check-a input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.check-a span { display: flex; align-items: center; justify-content: center; min-height: 48px; min-width: 84px; padding: 0 20px; border-radius: 999px; border: 1px solid #7A6088; font-weight: 600; }
+.check-a label:hover span { border-color: var(--amber); }
+.check-a input:checked + span { background: var(--sunset); color: var(--night); border-color: transparent; }
+.check-a input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 3px; }
+.check-q.missed { border-color: var(--amber); }
+.check-tip { color: var(--text); }
+.js-check .check-tip { display: none; }
+.js-check .check-tip.on { display: block; }
+.check-go { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; }
+.check-go[hidden], .check-result[hidden] { display: none; }
+.check-go button, .check-result button { font: inherit; font-weight: 600; cursor: pointer; }
+.check-go .btn { border: 0; }
+.check-result { max-width: 760px; padding: 32px; border-radius: 24px; border-color: var(--amber); display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 24px; }
+.check-result > * { margin: 0; }
+.check-score { font-family: var(--head); font-size: 20px; }
+.check-score strong { font-size: 64px; line-height: 1; color: var(--amber); }
+.check-result h3 { font-family: var(--head); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; }
+.check-result ul { padding: 0 0 0 20px; display: grid; gap: 10px; }
+.check-result ul:empty { display: none; }
+.check-small { font-size: 15px; max-width: 760px; margin: 0; }
+@media (max-width: 480px) { .check-q { padding: 22px 20px; } .check-a { flex-wrap: nowrap; gap: 8px; } .check-a label { flex: 1 1 auto; } .check-a span { min-width: 0; padding: 0 12px; white-space: nowrap; } }
