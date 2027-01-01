@@ -29,7 +29,7 @@ This repo is public: no keys, user IDs or private details here.
 - Flyers and Posts are still unlinked from sogilex.com (12-20 decision).
 ## Update 2027-01-01: done-for-you prices and change limit
 - Plans table now matches the site (migration 046 in sogilex-build): Done for you $249 + $49 ($490/yr); with marketing
-  $249 + $148 ($1,480/yr). `dfy_menu` ($149 + $25) is unchanged and still public: owner to decide whether to hide it.
+  $249 + $148 ($1,480/yr). `dfy_menu` ($149 + $25) is hidden (047), not deleted.
 - Home and Plans say changes are up to 1 hour of work a month (owner decided 2027-01-01); bigger ones are quoted first.
 - Founder terms and client paperwork are kept out of this public repo.
 
