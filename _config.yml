@@ -14,6 +14,7 @@ exclude:
   - design/posts/README.md
   - design/logos/README.md
   - design/print/README.md
+  - design/print/menu-rescue/README.md
   - design/team-profile/README.md
   - scripts
   - supabase
