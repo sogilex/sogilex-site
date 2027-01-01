@@ -1,6 +1,6 @@
 # Sogilex: where things stand
 
-Last updated 2026-12-30. **A new session should read this file first.**
+Last updated 2027-01-01. **A new session should read this file first.**
 This repo is public: no keys, user IDs or private details here.
 
 ## How to start the next session
@@ -19,18 +19,25 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
-## Update 2026-12-30: "20 things" checklist (on branch claude/quirky-cerf-d0ca2r in both repos, NOT LIVE)
+## Flyer makeover (LIVE 2026-12-30; a real AI read is NOT tested yet)
+- Upload an old flyer/post (picture, screenshot, PDF) in Flyers or Posts: the Edge Function `read-flyer` (v1, verify_jwt on,
+  like read-menu) reads the words into the form, on a NEW flyer. Its pictures are never reused; the owner adds real photos.
+  A note asks them to check the facts.
+- New layout "Big photos" (photos edge to edge, price bar). Makeovers use the menu-reading allowance (`imports`); no migration.
+- Tested: page with a faked account and faked AI answer; function with faked services; live: boots, CORS, 401 signed out.
+  **Next: the owner tries real flyers on their phone** (sign-in has Turnstile, so Claude can't). Check wording and prices.
+- Flyers and Posts are still unlinked from sogilex.com (12-20 decision).
+## Update 2026-12-30: "20 things" checklist (LIVE 2027-01-01, except visitor counts)
 - Worker, every customer site without republishing: tab icon (/favicon.svg, first letter of the name), a Privacy link in
   the "Made with Sogilex" line with a page at /privacy, and a real "Page not found" (404) instead of a silent jump home.
   The privacy page describes what the Worker, Supabase and Resend do with visitor data: keep it true if they change.
-- sogilex.com: phone-only sticky "Get a free sample" (assets/sticky.js: home, plans, services, examples), iPhone icon,
-  assets/analytics.js (Cloudflare Web Analytics) + privacy policy text. Build: iPhone icon, share image and tags.
-- **Analytics is OFF until its token is in assets/analytics.js** (our Cloudflare key can't create it): owner adds
-  sogilex.com under Cloudflare > Web Analytics, with automatic setup off, and pastes the token. Put it in before merging,
-  because the new privacy text says visits are counted.
-- Tested: Worker 27/27 in miniflare on copies of live pages (home page otherwise byte-identical); sticky button and
-  analytics switch in a browser; axe clean on the pages checked.
-- To ship: token -> merge both to main -> deploy the Worker (check live == main first).
+- sogilex.com: phone-only sticky "Get a free sample" (assets/sticky.js: home, plans, services, examples), iPhone icon.
+  Build: iPhone icon, share image and tags.
+- **Visitor counts are NOT live:** assets/analytics.js, its script tags and the privacy wording wait on branch
+  claude/quirky-cerf-d0ca2r for a token (our Cloudflare key can't create it). Owner: Cloudflare > Web Analytics > Add a site >
+  sogilex.com, manual snippet, paste it. Then fill TOKEN in and merge, so the policy and the site change together.
+- Tested: Worker 27/27 in miniflare on copies of live pages (home page otherwise byte-identical); sticky button in a
+  browser; axe clean on the pages checked.
 
 ## Update 2026-12-27: cost, abuse and accessibility limits (LIVE 12-28)
 - Checked against five public failures (hosting bill, ADA, open database, TCPA, runaway cloud bill). Already fine: RLS on
