@@ -27,6 +27,12 @@ This repo is public: no keys, user IDs or private details here.
 - Tested: page with a faked account and faked AI answer; function with faked services; live: boots, CORS, 401 signed out.
   **Next: the owner tries real flyers on their phone** (sign-in has Turnstile, so Claude can't). Check wording and prices.
 - Flyers and Posts are still unlinked from sogilex.com (12-20 decision).
+## Update 2027-01-01: done-for-you prices and change limit
+- Plans table now matches the site (migration 046 in sogilex-build): Done for you $249 + $49 ($490/yr); with marketing
+  $249 + $148 ($1,480/yr). `dfy_menu` ($149 + $25) is unchanged and still public: owner to decide whether to hide it.
+- Home and Plans say changes are up to 1 hour of work a month (owner decided 2027-01-01); bigger ones are quoted first.
+- Founder terms and client paperwork are kept out of this public repo.
+
 ## Update 2026-12-30: "20 things" checklist (LIVE 2027-01-01, except visitor counts)
 - Worker, every customer site without republishing: tab icon (/favicon.svg, first letter of the name), a Privacy link in
   the "Made with Sogilex" line with a page at /privacy, and a real "Page not found" (404) instead of a silent jump home.
@@ -511,7 +517,7 @@ over the animated sunset (measured 27 -> 2 spots below WCAG AA), Services drop-d
 - Owner can't see Basics/DIY on their own account page: they're on Team, which hides "Change plan" on purpose. To see the
   plans and try a test checkout, sign in with the Yahoo test account (in billing_testers).
 - Blake answered the business plan: details are in the private business plan doc, NOT here (this repo is public). Open
-  question for the owner: did he accept the whole package (vesting, role, commission, funding) or only the split?
+  question for the owner: see the private doc.
 - Still next for own web addresses: step 1 below (owner creates the Cloudflare "Sogilex domains" token). Untouched today.
 
 ## Start here: handoff at the end of 2026-11-24 (latest session)
@@ -543,9 +549,9 @@ Everything else from this session is live on `main` (see the dated sections belo
 "offline when a plan ends"; the Terms still say "a free beta") with a lawyer's read, then Stripe live + the switch-over
 checklist (section "LOCKDOWN PHASE 1"). Ask for the LLC name; offer to draft Terms/Privacy then.
 
-**Business plan v2 (2026-11-24): https://claude.ai/artifact/EvFr1E79exNrUjeupqbKPj** (Claude Doc, private to the owner; logo on every tab). Built from the Nov 23 plan + the owner's ChatGPT review. Tabs: Plan (summary, pricing with Decided/Proposed status, sales funnel chart, costs with the AI unit fixed, 12-month forecast chart: base ~$1,670/mo by month 12, risks and launch blockers incl. moving off GitHub Pages, what changed), Founder decisions (register; ownership proposal = 70/30 + up to 10% Blake earns by milestones), 90-day plan (owners), For the lawyer and accountant. The Nov 23 doc (PhM9gHYKiWhdGVs5ZH8M5E) is kept as the original.
+**Business plan v2 (2026-11-24): https://claude.ai/artifact/EvFr1E79exNrUjeupqbKPj** (Claude Doc, private to the owner; logo on every tab). Built from the Nov 23 plan + the owner's ChatGPT review. Tabs: Plan (summary, pricing with Decided/Proposed status, sales funnel chart, costs with the AI unit fixed, 12-month forecast chart: base ~$1,670/mo by month 12, risks and launch blockers incl. moving off GitHub Pages, what changed), Founder decisions (private), 90-day plan (owners), For the lawyer and accountant. The Nov 23 doc (PhM9gHYKiWhdGVs5ZH8M5E) is kept as the original.
 
-**Titles (owner, 2026-11-24): Keagan = Founder & CEO, Blake = Co-founder & President.** Updated in the business plan doc (team table) and the About page draft; the doc's "What's next" tab now lists what the operating agreement should settle (final say, signing, spending limit, tie-breaks), to agree with Blake alongside the 70/30 split.
+**Titles (owner, 2026-11-24): Keagan = Founder & CEO, Blake = Co-founder & President.** Updated in the business plan doc (team table) and the About page draft; the doc's "What's next" tab now lists what the operating agreement should settle (final say, signing, spending limit, tie-breaks).
 
 **Decisions made this session (keep to them):** Basics $9/$90; Do it yourself $19/$190; own address $5/mo ($50/yr) add-on,
 included in done-for-you website plans, Team, Comp; 14-day free trial (clock starts at switch-over for old accounts);
@@ -569,8 +575,7 @@ permission, on /examples/ and the homepage).
 
 **Waiting on the owner or others (don't do these for them; remind gently, one at a time):**
 1. Blake's answers to the business plan (Claude Doc https://claude.ai/artifact/PhM9gHYKiWhdGVs5ZH8M5E, tabs: plan and
-   "What's next"). Suggested: 70/30, 4-year vesting (owner 25% earned at signing), Blake Co-founder & President (owner decided 2026-11-24),
-   20% commission on setup fees he signs, Blake's funding recorded as loan or extra ownership.
+   "What's next"). Terms between the founders stay in that private doc, never here.
 2. For the About page: owner's 2-3 sentence story, owner's profile answers (title Founder & CEO, confirmed 2026-11-24),
    Blake's filled profile PDF (`design/team-profile/`), both photos (by email to hello@sogilex.com or in chat).
 3. LLC steps (order in the doc's "What's next" tab): Missouri LLC → operating agreement + lawyer → EIN + bank →
