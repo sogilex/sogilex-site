@@ -14,6 +14,16 @@
     const lines = [kind && `Kind of business: ${kind}`, needs && `Needs: ${needs}`, form.elements.note.value.trim()].filter(Boolean);
     return lines.length ? lines.join('\n').slice(0, 1000) : null;
   };
+  // Coming from the website check (/check/): its result goes into the notes, where the person can read, change or delete it.
+  try {
+    const check = JSON.parse(sessionStorage.getItem('sogilex:check') || 'null');
+    sessionStorage.removeItem('sogilex:check');
+    if (check && typeof check.note === 'string' && !form.elements.note.value) {
+      form.elements.note.value = check.note.slice(0, 800);
+      const need = [...form.querySelectorAll('input[name="needs"]')].find((c) => c.value === check.need);
+      if (need) need.checked = true;
+    }
+  } catch { /* storage blocked: the form just starts empty */ }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (form.elements.website.value) return; // a bot filled the hidden field
