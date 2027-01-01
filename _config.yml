@@ -12,6 +12,7 @@ exclude:
   - design/cloudflare-move-plan-2026-12-11.md
   - design/intro-video/README.md
   - design/posts/README.md
+  - design/posts/set-2/README.md
   - design/posts/spotlight/README.md
   - design/logos/README.md
   - design/print/README.md
