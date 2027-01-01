@@ -6,6 +6,8 @@
 - `sogilex-ad-owner-built.mp4`: 17.6 s, vertical. Sweet Annie's site, built by its owner; sells the free builder.
 - `sogilex-ad-menus.mp4`: 17.3 s, vertical. Restaurants: type once, print, online, new prices. Demo menu. The QR code opens sogilex.com.
 - `sogilex-ad-49-a-month.mp4`: 18.3 s, vertical. What Done for you includes, as a receipt.
+- `sogilex-launch-now-open.mp4`: 18.8 s, vertical. Launch day: everything in one place, the sign flips to OPEN.
+- `sogilex-launch-get-paid.mp4`: 17.4 s, vertical. Trades: quotes and invoices. Made-up customers.
 - `sogilex-intro-vertical.mp4`: 33 s, 1080x1920, both offers.
 - `sogilex-intro-rough-cut.mp4`: 33 s, 1920x1080, both offers.
 
@@ -22,6 +24,7 @@ Edit the text in the HTML file, then from `source/`:
 | 15 s with voice | `short-voice.html` | none | `rendervo.js` | `musicvo.py`, then `mixvo.sh` | `framesvo/` |
 | Makeover | `makeover.html`, `before.html` | `clip.js` (makes `clip/`) | `rendermk.js` | `musicmk.py`, then `mixmk.sh` | `framesmk/` |
 | Three ads (A owner-built, B menus, C $49) | `adA.html` `adB.html` `adC.html` | `cap3.js` for A (makes `clip/`) | `renderA.js` `renderB.js` `renderC.js` | `mixad.sh A 17.6`, `B 17.3`, `C 18.3` | `framesA/` `framesB/` `framesC/` |
+| Launch (D now open, E get paid) | `adD.html` `adE.html` | none | `renderD.js` `renderE.js` | `mixad.sh D 18.8`, `E 17.4` | `framesD/` `framesE/` |
 | 33 s vertical | `vertical.html` | `tourv.js` | `renderv.js` | `music.py` | `framesv/` |
 | 33 s wide | `index.html` | `tour.js` | `render.js` | `music.py` | `frames/` |
 
@@ -42,3 +45,9 @@ For the voice versions, encode with `mixvo.wav`, `mixmk.wav` or `mixA.wav` (B, C
 The ads' voices and music (`vo*.mp3`, `mu*.mp3`) were made in Higgsfield: Ainsley for A and C, Holden for B. Nothing on screen is AI-generated for the ads. Sweet Annie's gallery is left out of the ads on purpose: it shows her clients' children.
 
 Saying the name: it's "sojilex" (soft g, like j). Spell it "Sojilex" in any text sent to a voice generator; with "Sogilex" the voice sometimes says a hard g.
+
+## When the beta ends
+
+These say or show "free during the beta" and must be changed or retired at the switch-over: `sogilex-ad-owner-built`, `sogilex-intro-vertical`,
+`sogilex-intro-rough-cut`. The two launch videos mention no beta, price or date, so they hold before and after.
+`sogilex-launch-now-open` is for launch day itself: it shows "Opening soon" turning into "OPEN".
