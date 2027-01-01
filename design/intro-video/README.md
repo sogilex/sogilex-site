@@ -2,7 +2,6 @@
 
 - `sogilex-15s-vertical.mp4`: 15 s, 1080x1920, Done for you only. For Reels, TikTok and Shorts.
 - `sogilex-15s-vertical-voice.mp4`: 16.8 s, 1080x1920, the same cut with an AI voiceover (Higgsfield preset voice "Ainsley").
-- `sogilex-makeover-vertical.mp4`: 20.4 s, 1080x1920, website makeover with AI voiceover. The "before" site is made up; the "after" is the Evergreen demo.
 - `sogilex-ad-owner-built.mp4`: 17.6 s, vertical. Sweet Annie's site, built by its owner; sells the free builder.
 - `sogilex-ad-menus.mp4`: 17.3 s, vertical. Restaurants: type once, print, online, new prices. Demo menu. The QR code opens sogilex.com.
 - `sogilex-ad-49-a-month.mp4`: 18.3 s, vertical. What Done for you includes, as a receipt.
@@ -12,7 +11,7 @@
 - `sogilex-intro-vertical.mp4`: 33 s, 1080x1920, both offers.
 - `sogilex-intro-rough-cut.mp4`: 33 s, 1920x1080, both offers.
 
-Before posting: the two 33 s videos show Sweet Annie Photography, so confirm the owner agrees to video use.
+Before posting: confirm Sweet Annie Photography's owner agrees to these: both 33 s intros, both owner-built ads and `sogilex-launch-now-open`.
 Prices ($249 setup, $49/month, free beta) are baked in: re-render when they change.
 
 ## Re-render (Node with Playwright, Python with numpy, ffmpeg)
@@ -54,3 +53,9 @@ These say or show "free during the beta" and must be changed or retired at the s
 (replaced by `sogilex-launch-owner-built`), `sogilex-intro-vertical`,
 `sogilex-intro-rough-cut`. The `sogilex-launch-` videos mention no beta, price or date, so they hold before and after.
 `sogilex-launch-now-open` is for launch day itself: it shows "Opening soon" turning into "OPEN".
+
+## No AI photos (2027-01-01)
+
+Evergreen Lawn and Cigars 101 are invented businesses with AI-generated photos, so no current video shows them. `retired/` holds
+the makeover video, which was built around Evergreen: don't post it. Sweet Annie's site was built by its owner, so never show it next to
+"we design it". Her clients' children are kept out of frame.
