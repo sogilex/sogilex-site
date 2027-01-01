@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sogilex welcome letters</title>
+<style>/*FONTS*/
+*{box-sizing:border-box;margin:0}body{font-family:I,system-ui,sans-serif;color:#1C1022;background:#EFE8EC;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.app{display:grid;grid-template-columns:400px 1fr;gap:32px;max-width:1300px;margin:0 auto;padding:28px 24px}
+form{background:#fff;border-radius:18px;padding:24px;display:grid;gap:14px;align-content:start}h1{font:600 24px/1.2 U}form p{font-size:14px;line-height:1.45;color:#5b4a56}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}input,textarea{font:400 15px/1.4 I,system-ui;padding:10px 12px;border:1.5px solid #8b7a86;border-radius:10px;width:100%;background:#fff;color:inherit}textarea{min-height:150px;white-space:pre;overflow:auto}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #C92A73;outline-offset:2px}
+button{font:600 17px I,system-ui;border:0;border-radius:40px;padding:14px;background:linear-gradient(90deg,#F0458F,#FF9A4D);color:#1a0a14;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}#msg{min-height:20px;font-weight:600;font-size:14px;color:#A3123F}
+.out{display:grid;gap:20px;justify-content:center;align-content:start}
+.L{position:relative;width:8.5in;height:11in;background:#fff;padding:.62in .85in .5in;display:flex;flex-direction:column;font-size:11pt;line-height:1.47;box-shadow:0 16px 50px #0002;overflow:hidden}
+.L>*{flex-shrink:0}.L>i{position:absolute;left:0;top:0;width:100%;height:.12in;background:linear-gradient(90deg,#F0458F,#FF9A4D)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;font-size:9.5pt;line-height:1.45;color:#4b3a46}.w{font:600 14pt M;letter-spacing:.14em;color:#1C1022}.to{margin-top:.24in;font-size:10.5pt;line-height:1.4;min-height:.62in}
+.L h2{font:600 19pt/1.2 U;letter-spacing:-.01em;margin:.16in 0 .1in;overflow-wrap:anywhere}.L p{margin-bottom:.1in}.L ol{list-style:none;padding:0;margin:.02in 0 .12in;counter-reset:n}.L li{counter-increment:n;display:grid;grid-template-columns:.34in 1fr;margin-bottom:.065in;line-height:1.42}.L li:before{content:counter(n);font:600 13pt/1.3 U;color:#C92A73}.L b{font-weight:600}
+.of{display:grid;grid-template-columns:1fr 1.25in;gap:.2in;align-items:center;border:1.3pt solid #1C1022;border-radius:.12in;padding:.11in .1in .11in .18in;margin:.02in 0 .12in;font-size:10.5pt;line-height:1.42}.of svg{width:1.25in;height:1.25in;display:block}
+.sg{margin-top:.42in;font-weight:600}.ps{display:flex;gap:.1in;align-items:flex-end;margin-top:.13in;font-weight:600}.ps span{flex:1;border-bottom:1pt solid #8b7a86;height:.28in}
+.fn{margin-top:auto;padding-top:.1in;border-top:1pt solid #d9ced5;font-size:8.7pt;line-height:1.42;color:#4b3a46}
+@media(max-width:1250px){.app{grid-template-columns:1fr}}
+@media print{body{background:#fff}.app{display:block;padding:0;max-width:none}form{display:none}.out{display:block}.L{box-shadow:none;break-after:page}.L:last-child{break-after:auto}}
+@page{size:letter;margin:0}</style></head><body>
+<div class="app"><form id="f" onsubmit="return false"><h1>Welcome letters</h1>
+<p>One letter per business. Nothing you type leaves this page or is saved, so copy your list somewhere safe.</p>
+<label>Who it's from<input id="from" maxlength="60" placeholder="Your name"></label>
+<label>Your phone<input id="phone" maxlength="30" placeholder="The number they can text"></label>
+<label>Your mailing address<input id="addr" maxlength="120" placeholder="Street, City, MO ZIP"></label>
+<label>Where you found them<input id="src" maxlength="60" value="in public business records"></label>
+<label>Businesses, one per line<textarea id="list" spellcheck="false" placeholder="Business name, Owner's name, Street, City ST ZIP"></textarea></label>
+<p>Order: business, owner, street, city. Leave the owner blank if you don't know it, but keep the comma. You can paste straight from a spreadsheet.</p>
+<button id="go" type="button" disabled>Print or save as PDF</button><div id="msg" role="status"></div></form>
+<div class="out" id="out"></div></div>
+<template id="t"><section class="L"><i></i><div class="top"><span class="w">SOGILEX</span><div style="text-align:right"><span data-k="from"></span><br><span data-k="addr"></span><br><span data-k="date"></span></div></div>
+<div class="to"><span data-k="owner2"></span><span data-k="biz"></span><br><span data-k="street"></span><br><span data-k="city"></span></div>
+<h2>Congratulations on <span data-k="short"></span>.</h2>
+<p>Hi <span data-k="hi"></span>,</p>
+<p>You've probably had a pile of official-looking mail since you registered. This isn't that. We're Sogilex, a small company in St. Louis that makes websites for local businesses. We wanted to say congratulations, and pass on five things worth doing early. Most of them are free.</p>
+<ol><li><span><b>Claim your Google Business Profile.</b> It's free, and often what customers see first.</span></li>
+<li><span><b>Register your web address in your own name.</b> Not in ours, or anyone else's.</span></li>
+<li><span><b>Write your name, address and phone the same way everywhere.</b> It saves confusion for customers and for Google.</span></li>
+<li><span><b>Keep business money in its own account.</b> Your accountant will thank you.</span></li>
+<li><span><b>Check before you pay any "required" fee by mail.</b> Look it up on the state's own website, or ask your accountant.</span></li></ol>
+<div class="of"><div><b>When you're ready for a website,</b> we'll design a free sample of the top of it, so you can see it before paying anything. If you like it, it's $249 to set up and $49 a month, looked after, with no contract. Scan the code or go to <b>sogilex.com</b>.</div>/*QRSVG*/</div>
+<p>If now isn't the time, keep the list. And if you have a question about any of it, text me. I'm happy to help.</p>
+<div class="sg"><span data-k="from"></span><br><span style="font-weight:400" data-k="phone"></span></div>
+<div class="ps">P.S.<span></span></div>
+<div class="fn">This is a hello from a private company. It is not a bill and not a government notice, and you don't need to do anything. We found your business <span data-k="src"></span>. Don't want to hear from us again? Email hello@sogilex.com and we won't write again.</div></section></template>
+<script>(()=>{const $=i=>document.getElementById(i);
+function cells(line){if(line.includes('\t'))return line.split('\t').map(s=>s.trim());const out=[];let c='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(q&&line[i+1]==='"'){c+='"';i++}else q=!q}else if(ch===','&&!q){out.push(c.trim());c=''}else c+=ch}out.push(c.trim());return out}
+function rows(){return $('list').value.split(/\r?\n/).map((l,i)=>({n:i+1,l})).filter(r=>r.l.trim()).map(r=>{const c=cells(r.l);return{n:r.n,biz:c[0]||'',owner:c[1]||'',street:c[2]||'',city:c.slice(3).join(', ').replace(/, (\d{5}(-\d{4})?)$/,' $1')}}).filter((r,i)=>!(i===0&&/^business( name)?$/i.test(r.biz)))}
+function letter(r,s){const n=$('t').content.firstElementChild.cloneNode(true);const v={...s,...r,owner2:r.owner?r.owner:'',short:r.biz.replace(/,?\s+(l\.?l\.?c\.?|inc\.?|corp\.?|co\.?|ltd\.?)$/i,'')||r.biz,hi:r.owner?r.owner.split(/\s+/)[0]:'there',date:new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};n.querySelectorAll('[data-k]').forEach(e=>{e.textContent=v[e.dataset.k]||''});if(r.owner)n.querySelector('[data-k=owner2]').after(document.createElement('br'));return n}
+function draw(){const s={from:$('from').value.trim(),phone:$('phone').value.trim(),addr:$('addr').value.trim(),src:$('src').value.trim()||'in public business records'};const all=rows();const bad=all.filter(r=>!r.biz||!r.street||!r.city);const good=all.filter(r=>!bad.includes(r)).slice(0,100);
+const show=good.length?good:[{biz:'Business name',owner:'Owner Name',street:'123 Main Street',city:'St. Louis, MO 63101'}];$('out').replaceChildren(...show.map(r=>letter(r,{from:s.from||'Your name',phone:s.phone||'Your phone',addr:s.addr||'Your mailing address',src:s.src})));
+// very long names: a smaller headline, then slightly tighter text, so it always stays one page
+document.querySelectorAll('.L').forEach(l=>{const over=()=>l.scrollHeight>l.clientHeight;if(over())l.querySelector('h2').style.fontSize='14pt';if(over())l.style.fontSize='10.3pt'});
+const need=[['from','your name'],['phone','your phone'],['addr','your mailing address']].filter(([k])=>!s[k]).map(x=>x[1]);const dup=good.map(r=>r.biz.toLowerCase()).filter((b,i,a)=>a.indexOf(b)!==i);
+const m=[];if(bad.length)m.push(`Line ${bad.map(r=>r.n).join(', ')}: needs a business, street and city.`);if(all.length-bad.length>100)m.push('Only the first 100 are shown.');if(dup.length)m.push(`Listed twice: ${[...new Set(dup)].join(', ')}.`);if(good.length&&need.length)m.push(`Add ${need.join(' and ')}.`);if(!m.length&&good.length)m.push(`${good.length} ${good.length===1?'letter':'letters'} ready.`);
+$('msg').textContent=m.join(' ');$('go').disabled=!good.length||!!need.length||!!bad.length}
+$('f').addEventListener('input',draw);$('go').addEventListener('click',()=>print());draw()})();</script></body></html>
