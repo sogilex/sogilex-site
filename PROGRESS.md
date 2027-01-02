@@ -19,6 +19,12 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Homepage "Who we are" section (LIVE 2027-01-02)
+- Section 04 at the bottom of the homepage: "Two people in St. Louis", with Keagan's quote, word for word from his approved
+  About page story (draft: branch claude/adoring-mayer-jom4sb, about/index.html). Styles: `.who*` in site.css.
+- **Waiting on Blake:** his filled form (design/team-profile/Sogilex-Team-Profile.pdf) with the approval boxes ticked, then
+  add him to this section (owner, 2027-01-02). Keagan's answers are done. Both photos are still missing.
+
 ## Flyer makeover (LIVE 2026-12-30; a real AI read is NOT tested yet)
 - Upload an old flyer/post (picture, screenshot, PDF) in Flyers or Posts: the Edge Function `read-flyer` (v1, verify_jwt on,
   like read-menu) reads the words into the form, on a NEW flyer. Its pictures are never reused; the owner adds real photos.
