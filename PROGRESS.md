@@ -19,6 +19,9 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Moving to the Sogilex Claude account (2027-01-02, next up; owner waits with ads until it's done)
+- Steps: `MOVE-CLAUDE-ACCOUNT.md` (updated 2027-01-02). Social media decisions and open items: `design/SOCIAL-NOTES.md`.
+
 ## AI demo photos removed (2027-01-02, on branch, NOT live until the owner says "push it to main")
 - Evergreen and Cigars 101 (invented, AI photos) are off the homepage and /examples/, and their screenshots are deleted
   (still in git history). Never show them again. The homepage now has Sweet Annie's site ("Built by its owner") and the
@@ -78,7 +81,7 @@ This repo is public: no keys, user IDs or private details here.
   owner pastes the same text in chat to compare -> 17 records. Then: delete the 2 stale `_acme-challenge` TXT (optional),
   final full-list check, then Email Routing for hello@ (replaces the fwd1/fwd2.porkbun.com MX + Porkbun SPF), test it,
   and only then change the nameservers at Porkbun. Don't use Porkbun's "Your Cloudflare: Connect" shortcut.
-- Account move: postponed until after the Cloudflare move.
+- Account move: 2027-01-02 suggested to do it BEFORE resuming this (owner to confirm). Never both at once.
 - **12-22: ON HOLD.** Owner got locked out of sign-in (typed the Cloudflare authenticator code into a GitHub 2FA
   prompt; GitHub's temporary lockout). Nothing changed anywhere: Porkbun refused a save ("Duplicate record exists
   locally" = no change), sites still `server: GitHub.com`. The key was copied from Porkbun but NOT yet added in
