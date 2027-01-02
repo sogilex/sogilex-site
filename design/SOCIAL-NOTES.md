@@ -30,7 +30,8 @@ The files are on branch `claude/practical-dijkstra-rovsfr` under `design/` (each
 ## Open items
 1. Push the homepage and Examples change live. Until then, hold the "5 signs a flyer looks AI-made" carousel and video,
    and the "We use AI" post.
-2. Test request through the free sample form.
+2. DONE 2027-01-02: test request through the free sample form; the email arrived. Still to check: that a reply goes to
+   the customer and comes from hello@sogilex.com.
 3. A phone number clients can text: several pieces say "just text us".
 4. Sweet Annie's OK for the videos, post 2 and the story, and for the child's photo on the Examples page.
 5. Introduction post and About highlight: Blake's role, his OK and a photo.

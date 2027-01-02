@@ -104,7 +104,8 @@ Then point it at the work that isn't on `main` yet:
 
 ## Before paying for ads (after the move)
 
-1. Send a test request through the free sample form and check that the email arrives.
+1. DONE 2027-01-02: a test request through the free sample form arrived by email. Still to check: that a reply goes to
+   the customer and comes from hello@sogilex.com.
 2. Turn on visitor counts, and decide how a sample request gets traced back to an ad. The privacy page says "no
    tracking", so change it before adding a Meta or Google tag.
 3. Have the LLC and a customer agreement in place before charging anyone.
