@@ -19,6 +19,13 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## AI demo photos removed (2027-01-02, on branch, NOT live until the owner says "push it to main")
+- Evergreen and Cigars 101 (invented, AI photos) are off the homepage and /examples/, and their screenshots are deleted
+  (still in git history). Never show them again. The homepage now has Sweet Annie's site ("Built by its owner") and the
+  Maple Street Diner demo menu (no photos). The menu card covers the child in her hero photo on purpose: keep it there.
+- The demo sites themselves are still online (evergreenlawn / cigars101 .sogilex.net, noindex, demo banner), just not linked.
+- Once live, the "5 signs a flyer looks AI-made" carousel and video and the "We use AI" post can go out.
+
 ## Flyer makeover (LIVE 2026-12-30; a real AI read is NOT tested yet)
 - Upload an old flyer/post (picture, screenshot, PDF) in Flyers or Posts: the Edge Function `read-flyer` (v1, verify_jwt on,
   like read-menu) reads the words into the form, on a NEW flyer. Its pictures are never reused; the owner adds real photos.
